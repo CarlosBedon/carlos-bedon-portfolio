@@ -1,0 +1,40 @@
+{% load i18n %}
+
+<div class="dropdown">
+  <button class="btn btn-link link-light link-underline-opacity-0 dropdown-toggle d-inline-flex align-items-center gap-2 p-0 fs-5"
+          type="button"
+          id="storeAccountMenu"
+          data-bs-toggle="dropdown"
+          aria-expanded="false">
+    <i class="bi bi-person fs-4" aria-hidden="true"></i>
+    <span>{% translate "My account" %}</span>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end"
+      aria-labelledby="storeAccountMenu">
+    {% if request.user.is_authenticated %}
+      <li>
+        <a class="dropdown-item"
+           href="{% url 'users:detail' request.user.username %}">{% translate "My Profile" %}</a>
+      </li>
+      <li>
+        <hr class="dropdown-divider" />
+      </li>
+      <li>
+        <a class="dropdown-item" href="{% url 'account_logout' %}">{% translate "Sign Out" %}</a>
+      </li>
+    {% else %}
+      {% if ACCOUNT_ALLOW_REGISTRATION %}
+        <li>
+          <a id="sign-up-link"
+             class="dropdown-item"
+             href="{% url 'account_signup' %}">{% translate "Sign Up" %}</a>
+        </li>
+      {% endif %}
+      <li>
+        <a id="log-in-link"
+           class="dropdown-item"
+           href="{% url 'account_login' %}">{% translate "Sign In" %}</a>
+      </li>
+    {% endif %}
+  </ul>
+</div>
