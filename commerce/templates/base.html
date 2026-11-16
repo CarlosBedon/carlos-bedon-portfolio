@@ -25,7 +25,6 @@
       <link href="{% static 'css/project.min.css' %}" rel="stylesheet" />
       <link rel="stylesheet"
             href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-      <link href="{% static 'css/storefront.css' %}" rel="stylesheet" />
     {% endblock css %}
     {% block javascript %}
       <script defer src="{% static 'js/vendors.min.js' %}"></script>
@@ -34,124 +33,94 @@
   </head>
   <body class="{% block bodyclass %}{% endblock bodyclass %}">
     {% block body %}
-      <div class="store-shell">
-        <div class="store-utility-bar">
-          <div class="container">
-            <div class="store-utility-bar__grid">
-              <div class="store-utility-bar__social"
-                   aria-label="{% translate 'Social networks' %}">
-                {% block store_social_links %}
-                  <a class="store-utility-bar__social-link" href="#" aria-label="Facebook">
-                    <i class="bi bi-facebook" aria-hidden="true"></i>
-                  </a>
-                  <a class="store-utility-bar__social-link"
-                     href="#"
-                     aria-label="Instagram">
-                    <i class="bi bi-instagram" aria-hidden="true"></i>
-                  </a>
-                  <a class="store-utility-bar__social-link" href="#" aria-label="TikTok">
-                    <i class="bi bi-tiktok" aria-hidden="true"></i>
-                  </a>
-                {% endblock store_social_links %}
+      <div class="min-vh-100 bg-light">
+        {# Utility bar: 3 equal parts. First part split in half; icons at end of first part. #}
+        <div class="store-utility-bar bg-dark text-white fs-5">
+          <div class="container-fluid px-3 px-md-4 py-2">
+            <div class="row align-items-center g-2">
+              <div class="col-md-4 d-none d-md-block">
+                <div class="row align-items-center g-0">
+                  <div class="col-6 d-flex align-items-center justify-content-end gap-4 flex-wrap"
+                       aria-label="{% translate 'Social networks' %}">
+                    {% block store_social_links %}
+                      <a class="link-light link-underline-opacity-0 link-underline-opacity-100-hover"
+                         href="#"
+                         aria-label="Facebook">
+                        <i class="bi bi-facebook fs-4" aria-hidden="true"></i>
+                      </a>
+                      <a class="link-light link-underline-opacity-0 link-underline-opacity-100-hover"
+                         href="#"
+                         aria-label="Instagram">
+                        <i class="bi bi-instagram fs-4" aria-hidden="true"></i>
+                      </a>
+                      <a class="link-light link-underline-opacity-0 link-underline-opacity-100-hover"
+                         href="#"
+                         aria-label="TikTok">
+                        <i class="bi bi-tiktok fs-4" aria-hidden="true"></i>
+                      </a>
+                    {% endblock store_social_links %}
+                  </div>
+                  <div class="col-6"></div>
+                </div>
               </div>
-              <div class="store-utility-bar__announce">
-                {% block store_announcement %}
-                  {% translate "Gifts with your purchases!" %}
-                {% endblock store_announcement %}
+              <div class="col-md-4 d-none d-md-flex justify-content-center">
+                <span class="text-white-50 small fw-medium text-truncate">
+                  {% block store_announcement %}
+                    {% translate "Gifts with your purchases!" %}
+                  {% endblock store_announcement %}
+                </span>
               </div>
-              <div class="store-utility-bar__account">
-                <div class="dropdown">
-                  <button class="store-utility-bar__account-toggle dropdown-toggle"
-                          type="button"
-                          id="storeAccountMenu"
-                          data-bs-toggle="dropdown"
-                          aria-expanded="false">
-                    <i class="bi bi-person" aria-hidden="true"></i>
-                    <span>{% translate "My account" %}</span>
-                  </button>
-                  <ul class="dropdown-menu dropdown-menu-end"
-                      aria-labelledby="storeAccountMenu">
-                    {% if request.user.is_authenticated %}
-                      <li>
-                        <a class="dropdown-item"
-                           href="{% url 'users:detail' request.user.username %}">{% translate "My Profile" %}</a>
-                      </li>
-                      <li>
-                        <hr class="dropdown-divider" />
-                      </li>
-                      <li>
-                        <a class="dropdown-item" href="{% url 'account_logout' %}">{% translate "Sign Out" %}</a>
-                      </li>
-                    {% else %}
-                      {% if ACCOUNT_ALLOW_REGISTRATION %}
-                        <li>
-                          <a id="sign-up-link"
-                             class="dropdown-item"
-                             href="{% url 'account_signup' %}">{% translate "Sign Up" %}</a>
-                        </li>
-                      {% endif %}
-                      <li>
-                        <a id="log-in-link"
-                           class="dropdown-item"
-                           href="{% url 'account_login' %}">{% translate "Sign In" %}</a>
-                      </li>
-                    {% endif %}
-                  </ul>
+              <div class="col-12 col-md-4">
+                <div class="row align-items-center g-0">
+                  <div class="col-12 col-md-6 d-flex justify-content-end">
+                    <div class="dropdown">
+                      <button class="btn btn-link link-light link-underline-opacity-0 dropdown-toggle d-inline-flex align-items-center gap-2 p-0 fs-5"
+                              type="button"
+                              id="storeAccountMenu"
+                              data-bs-toggle="dropdown"
+                              aria-expanded="false">
+                        <i class="bi bi-person fs-4" aria-hidden="true"></i>
+                        <span>{% translate "My account" %}</span>
+                      </button>
+                      <ul class="dropdown-menu dropdown-menu-end"
+                          aria-labelledby="storeAccountMenu">
+                        {% if request.user.is_authenticated %}
+                          <li>
+                            <a class="dropdown-item"
+                               href="{% url 'users:detail' request.user.username %}">{% translate "My Profile" %}</a>
+                          </li>
+                          <li>
+                            <hr class="dropdown-divider" />
+                          </li>
+                          <li>
+                            <a class="dropdown-item" href="{% url 'account_logout' %}">{% translate "Sign Out" %}</a>
+                          </li>
+                        {% else %}
+                          {% if ACCOUNT_ALLOW_REGISTRATION %}
+                            <li>
+                              <a id="sign-up-link"
+                                 class="dropdown-item"
+                                 href="{% url 'account_signup' %}">{% translate "Sign Up" %}</a>
+                            </li>
+                          {% endif %}
+                          <li>
+                            <a id="log-in-link"
+                               class="dropdown-item"
+                               href="{% url 'account_login' %}">{% translate "Sign In" %}</a>
+                          </li>
+                        {% endif %}
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="d-none d-md-block col-md-6"></div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <header class="store-header">
-          <nav class="navbar navbar-expand-md store-nav">
-            <div class="container">
-              <button class="navbar-toggler"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#navbarSupportedContent"
-                      aria-controls="navbarSupportedContent"
-                      aria-expanded="false"
-                      aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-              </button>
-              <a class="navbar-brand store-brand" href="{% url 'home' %}">
-                {% if current_store %}
-                  {{ current_store.name }}
-                {% else %}
-                  {% translate "Store" %}
-                {% endif %}
-              </a>
-              <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav ms-auto">
-                  <li class="nav-item">
-                    <a class="nav-link" href="{% url 'home' %}">{% translate "Home" %}</a>
-                  </li>
-                  <li class="nav-item">
-                    <a class="nav-link" href="{% url 'about' %}">{% translate "About" %}</a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </nav>
-        </header>
-        {% if messages %}
-          <div class="container store-messages">
-            {% for message in messages %}
-              <div class="alert alert-dismissible {% if message.tags %}alert-{{ message.tags }}{% endif %}">
-                {{ message }}
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="alert"
-                        aria-label="Close"></button>
-              </div>
-            {% endfor %}
-          </div>
-        {% endif %}
         {% block main %}
-          <div class="container">
-            {% block content %}
-            {% endblock content %}
-          </div>
+          {% block content %}
+          {% endblock content %}
         {% endblock main %}
       </div>
     {% endblock body %}
