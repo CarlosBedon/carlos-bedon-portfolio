@@ -28,6 +28,10 @@ def test_registered_domain_resolves_the_store(tenant_client, store_with_domain):
     assert get_current_store() is None
     assert store.name.encode() in response.content
     assert b"Dashboard" not in response.content
+    assert b"store-utility-bar" in response.content
+    assert b"bi-facebook" in response.content
+    assert b"storeAccountMenu" in response.content
+    assert b"My account" in response.content
 
 
 def test_unknown_domain_is_a_404(client, settings):

@@ -46,6 +46,9 @@ $red: #b94a48;
   --store-paper-deep: #d9e4db;
   --store-accent: #1f6b4a;
   --store-accent-dark: #155239;
+  --store-utility-bg: #14231c;
+  --store-utility-fg: #e8eee9;
+  --store-utility-muted: #9aab9f;
 }
 
 .store-shell {
@@ -59,6 +62,98 @@ $red: #b94a48;
       var(--store-paper-deep) 100%
     );
   color: var(--store-ink);
+}
+
+.store-utility-bar {
+  background: var(--store-utility-bg);
+  color: var(--store-utility-fg);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+}
+
+.store-utility-bar__grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0;
+}
+
+.store-utility-bar__social {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.65rem;
+}
+
+.store-utility-bar__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--store-utility-fg);
+  text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+
+.store-utility-bar__social-link:hover,
+.store-utility-bar__social-link:focus {
+  color: #fff;
+  opacity: 1;
+}
+
+.store-utility-bar__social-link .bi {
+  font-size: 0.95rem;
+}
+
+.store-utility-bar__announce {
+  justify-self: center;
+  text-align: center;
+  color: var(--store-utility-muted);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.store-utility-bar__account {
+  justify-self: end;
+}
+
+.store-utility-bar__account-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--store-utility-fg);
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.store-utility-bar__account-toggle::after {
+  margin-left: 0.25rem;
+}
+
+.store-utility-bar__account-toggle:hover,
+.store-utility-bar__account-toggle:focus {
+  color: #fff;
+}
+
+.store-utility-bar__account-toggle .bi {
+  font-size: 1rem;
+}
+
+.store-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
 }
 
 .store-nav {
@@ -89,7 +184,7 @@ $red: #b94a48;
 .storefront-hero {
   display: flex;
   align-items: center;
-  min-height: calc(100vh - 4.5rem);
+  min-height: calc(100vh - 7rem);
   padding: 3rem 0 4rem;
 }
 
@@ -157,4 +252,33 @@ $red: #b94a48;
 
 .store-about .lead {
   max-width: 36rem;
+}
+
+@media (max-width: 767.98px) {
+  .store-utility-bar__grid {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'social account'
+      'announce announce';
+    gap: 0.35rem 0.75rem;
+    padding: 0.55rem 0;
+  }
+
+  .store-utility-bar__social {
+    grid-area: social;
+  }
+
+  .store-utility-bar__announce {
+    grid-area: announce;
+    white-space: normal;
+    font-size: 0.75rem;
+  }
+
+  .store-utility-bar__account {
+    grid-area: account;
+  }
+
+  .store-utility-bar__account-toggle span {
+    display: none;
+  }
 }
