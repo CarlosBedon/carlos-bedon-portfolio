@@ -1,4 +1,139 @@
-/* Hero carousel: full width under the utility bar, ~70% viewport height. */
+/* Hero: full width under utility bar; logo + nav float over the carousel. */
+.store-hero {
+  width: 100%;
+}
+
+.store-hero__scrim {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(42%, 18rem);
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 62%) 0%,
+    rgb(0 0 0 / 28%) 55%,
+    rgb(0 0 0 / 0%) 100%
+  );
+}
+
+.store-hero__chrome {
+  z-index: 5;
+  padding-top: 0.75rem;
+}
+
+.store-hero-nav__brand {
+  margin-bottom: 0.35rem;
+}
+
+.store-hero-nav__logo {
+  max-width: min(92vw, 36rem);
+  max-height: 5.5rem;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.store-hero-nav__menu {
+  position: relative;
+}
+
+.store-hero-nav__link {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.55rem 0.9rem;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 35%);
+}
+
+.store-hero-nav__link::after {
+  vertical-align: 0.15em;
+}
+
+.store-hero-nav__search {
+  text-decoration: none;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 35%);
+}
+
+/* Mega menu panel — same size for every category (Kay-style). */
+.store-hero-nav__item {
+  position: static;
+}
+
+.store-mega-menu {
+  top: calc(100% + 0.45rem) !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%);
+  width: min(94vw, 58rem);
+  height: 22rem;
+  margin: 0;
+  padding: 1.75rem 2rem;
+  border-radius: 1.35rem;
+  background: #fff;
+  box-shadow: 0 14px 40px rgb(0 0 0 / 18%);
+  overflow: hidden;
+}
+
+.store-mega-menu__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 1.75rem;
+  height: 100%;
+}
+
+.store-mega-menu__col {
+  min-width: 0;
+  padding-right: 0.25rem;
+}
+
+.store-mega-menu__title {
+  margin: 0 0 0.65rem;
+  color: #111;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.store-mega-menu__title:not(:first-child) {
+  margin-top: 1.15rem;
+}
+
+.store-mega-menu__link {
+  display: block;
+  color: #222;
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.65;
+  text-decoration: none;
+  padding: 0.15rem 0;
+}
+
+.store-mega-menu__link:hover,
+.store-mega-menu__link:focus {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (min-width: 768px) {
+  .store-hero-nav__logo {
+    max-width: min(70vw, 44rem);
+    max-height: 7.5rem;
+  }
+
+  .store-hero-nav__item:hover > .dropdown-menu,
+  .store-hero-nav__item:focus-within > .dropdown-menu {
+    display: block;
+  }
+
+  .store-hero-nav__item:hover > .store-hero-nav__link,
+  .store-hero-nav__item:focus-within > .store-hero-nav__link {
+    color: #fff;
+  }
+}
+
 .hero-carousel {
   width: 100%;
 }
@@ -10,7 +145,6 @@
 
 .hero-carousel .carousel-item {
   position: relative;
-  isolation: isolate;
 }
 
 .hero-carousel .hero-carousel__image {
@@ -19,27 +153,11 @@
   object-fit: cover;
 }
 
-.hero-carousel__overlay {
-  z-index: 1;
+.hero-carousel .carousel-indicators {
+  z-index: 3;
 }
 
-.hero-carousel__brand-wrap {
-  z-index: 5;
-  padding-top: 0;
-  pointer-events: none;
-}
-
-.hero-carousel__brand {
-  max-width: min(95vw, 48rem);
-  max-height: 16rem;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-@media (min-width: 768px) {
-  .hero-carousel__brand {
-    max-width: min(85vw, 60rem);
-    max-height: 22rem;
-  }
+.hero-carousel .carousel-control-prev,
+.hero-carousel .carousel-control-next {
+  z-index: 3;
 }

@@ -24,7 +24,7 @@ def test_home_uses_supabase_brand_logo(client, settings):
     content = response.content.decode()
     assert "photo_url" not in content
     assert settings.STOREFRONT_BRAND_LOGO_URL in content
-    assert "hero-carousel__brand" in content
+    assert "store-hero-nav__logo" in content
 
 
 def test_portfolio_home_still_works(client):

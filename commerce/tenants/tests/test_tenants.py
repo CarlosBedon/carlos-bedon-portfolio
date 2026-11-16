@@ -34,7 +34,12 @@ def test_registered_domain_resolves_the_store(tenant_client, store_with_domain):
     assert b"My account" in response.content
     assert b"storeHeroCarousel" in response.content
     assert b'data-bs-ride="carousel"' in response.content
-    assert b"hero-carousel__brand" in response.content
+    assert b"store-hero-nav" in response.content
+    assert b"store-hero__scrim" in response.content
+    assert b"Category 1" in response.content
+    assert b"store-mega-menu" in response.content
+    assert b"store-mega-menu__title" in response.content
+    assert b"bi-search" in response.content
     assert b"carousel-caption" not in response.content
 
 
