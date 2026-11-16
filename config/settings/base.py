@@ -209,6 +209,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "commerce.users.context_processors.allauth_settings",
                 "commerce.tenants.context_processors.current_store",
+                "commerce.tenants.context_processors.storefront",
             ],
         },
     },
@@ -256,6 +257,18 @@ MANAGERS = ADMINS
 # https://cookiecutter-django.readthedocs.io/en/latest/settings.html#other-environment-settings
 # Force the `admin` sign in process to go through the `django-allauth` workflow
 DJANGO_ADMIN_FORCE_ALLAUTH = env.bool("DJANGO_ADMIN_FORCE_ALLAUTH", default=False)
+
+# STOREFRONT
+# ------------------------------------------------------------------------------
+# Public Supabase object URL for the hero brand mark.
+# Same pattern as production media: /storage/v1/object/public/<bucket>/<path>
+STOREFRONT_BRAND_LOGO_URL = env(
+    "STOREFRONT_BRAND_LOGO_URL",
+    default=(
+        "https://jzsalmswkhtnvahmzurb.supabase.co/storage/v1/object/public/"
+        "Pruebas%20Ecommerce/remove_black.png"
+    ),
+)
 
 # LOGGING
 # ------------------------------------------------------------------------------

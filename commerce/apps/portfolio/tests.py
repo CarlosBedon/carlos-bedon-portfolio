@@ -15,12 +15,16 @@ def test_portfolio_home_url():
     assert resolve("/portfolio/").view_name == "portfolio:home"
 
 
-def test_home_has_no_supabase_photo(client):
+def test_home_uses_supabase_brand_logo(client, settings):
+    settings.STOREFRONT_BRAND_LOGO_URL = (
+        "https://example.supabase.co/storage/v1/object/public/media/logo.png"
+    )
     response = client.get(reverse("home"))
     assert response.status_code == 200
     content = response.content.decode()
     assert "photo_url" not in content
-    assert "supabase.co" not in content
+    assert settings.STOREFRONT_BRAND_LOGO_URL in content
+    assert "hero-carousel__brand" in content
 
 
 def test_portfolio_home_still_works(client):
