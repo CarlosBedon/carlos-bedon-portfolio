@@ -1,73 +1,49 @@
-# [PROJECT_NAME] Constitution
-
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Commerce Multi-Tenant SaaS Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
+### I. Strict Multi-Tenant Data Isolation (NON-NEGOTIABLE)
 
-<!-- Example: I. Library-First -->
+Every business model belonging to a specific store (catalog, orders, branding, banners, payments) MUST inherit from `commerce.tenants.models.TenantAwareModel`. Direct inheritance from `django.db.models.Model` is strictly forbidden for tenant-scoped data. Default queries MUST rely on `TenantManager` (`Model.objects`) to guarantee automatic filtering by the active request store. Use of `.all_objects` is prohibited in storefront views and merchant panels, restricted exclusively to platform-level admin operations and unauthenticated payment webhooks.
 
-[PRINCIPLE_1_DESCRIPTION]
+### II. Service-Layer & Thin Views Architecture
 
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+Business logic, external API integrations (payment gateways, cloud storage), and multi-step transactions MUST live in dedicated `services.py` modules, never inside views, serializers, or templates.
 
-### [PRINCIPLE_2_NAME]
+- **API Endpoints**: Client-facing checkout and state transitions use DRF `ViewSets` with explicit `@action` decorators. Asynchronous payment gateway callbacks (webhooks) MUST use standalone `APIView` classes with custom signature-verification permissions (`BasePermission`) and no session authentication.
+- **Storefront UI**: Public store pages use server-rendered Django Templates, Bootstrap 5, and HTMX for progressive interactivity without heavy SPA overhead.
 
-<!-- Example: II. CLI Interface -->
+### III. Tenant Branding & Visual Decoupling
 
-[PRINCIPLE_2_DESCRIPTION]
+Store visual identity (logos in light/dark variants, top utility bar announcements, social links, hero carousel slides with per-slide background theme `dark`/`light`, and color tokens) MUST be stored per `Store` in the database and injected via context processors and CSS variables. Corporate logos MUST remain decoupled from promotional banner images so merchants can update campaigns independently.
 
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### IV. Tenant Isolation & Contract Testing (NON-NEGOTIABLE)
 
-### [PRINCIPLE_3_NAME]
+Every new feature MUST include automated `pytest` tests verifying cross-tenant isolation: data created under Store A must never be readable, modifiable, or leaking into Store B's storefront or API responses. Payment webhooks and state-changing actions require integration tests covering signature validation, idempotency, and failure states.
 
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
+### V. Simplicity & Incremental Delivery (YAGNI)
 
-[PRINCIPLE_3_DESCRIPTION]
+Build skeleton structures and core domain models cleanly before introducing premature optimizations or complex client-side JavaScript. Favor database-driven configuration (e.g., explicit slide background themes set via merchant forms) over runtime heuristics.
 
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+## Technology Stack & Architecture Constraints
 
-### [PRINCIPLE_4_NAME]
+- **Backend**: Python, Django (Cookiecutter architecture), Django REST Framework (DRF), PostgreSQL (Supabase).
+- **Async & Caching**: Celery + Redis for background tasks (notifications, async order processing).
+- **Frontend**: Django Templates, Bootstrap 5, Bootstrap Icons, HTMX.
+- **Domain Model Anchors**:
+  - `users.User` (custom user model using `name` field instead of `first_name`/`last_name`).
+  - `tenants.Store` (supports soft-delete via `deleted_at` and `is_publishable` check).
+  - `tenants.StoreMembership` (roles: `admin`, `collaborator`).
+  - `tenants.TenantAwareModel` (enforces `store` FK and `assign_active_store()` on `save()`).
 
-<!-- Example: IV. Integration Testing -->
+## Development Workflow & Quality Gates
 
-[PRINCIPLE_4_DESCRIPTION]
-
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
-
-### [PRINCIPLE_5_NAME]
-
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-
-[PRINCIPLE_5_DESCRIPTION]
-
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
-
-## [SECTION_2_NAME]
-
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- **Spec-Driven Workflow**: No feature code is written before completing `/speckit.specify` (functional requirements) and `/speckit.plan` (models, endpoints, templates).
+- **Database Migrations**: Every schema change must include clean migrations with explicit `UniqueConstraint` definitions scoped by `store` (e.g., unique `slug` per `store`, never globally unique across tenants).
+- **Code Standards**: Follow PEP 8, type annotations on public interfaces, and Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`).
 
 ## Governance
 
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This Constitution supersedes ad-hoc prompting practices and serves as the mandatory architectural guardrail for AI-assisted code generation in Cursor. Any deviation from Principle I (Multi-Tenant Isolation) or Principle II (Service-Layer Architecture) requires an explicit documented amendment here before implementation.
 
-[GOVERNANCE_RULES]
-
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29
