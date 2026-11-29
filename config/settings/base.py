@@ -266,7 +266,8 @@ STOREFRONT_BRAND_LOGO_URL = env(
     "STOREFRONT_BRAND_LOGO_URL",
     default=(
         "https://jzsalmswkhtnvahmzurb.supabase.co/storage/v1/object/public/"
-        "Pruebas%20Ecommerce/remove_black.png"
+        "Pruebas%20Ecommerce/"
+        "Gemini_Generated_Image_oq6ocuoq6ocuoq6o__1_-removebg-preview.png"
     ),
 )
 
