@@ -35,4 +35,5 @@
 - Mentions of storefront chrome, isolation tests, and report/task artifacts describe **deliverable outcomes** required by the ticket input, not a prescribed remediation design.
 - Success criteria measure report completeness, task atomicity, review time, and regression-free remediations—without mandating specific libraries or APIs.
 - Compliance report content and `tasks.md` remediations are produced in later Speckit phases (`/speckit.plan`, `/speckit.tasks`, `/speckit.implement`); this spec defines what “done” means for those artifacts.
-- All checklist items: **PASS** (iteration 1). Ready for `/speckit.clarify` (optional) or `/speckit.plan`.
+- All checklist items: **PASS** after `/speckit.clarify` (5/5 clarifications integrated). Ready for `/speckit.plan`.
+- Clarifications locked: audit+safe remediations; no storefront UI fixes; standards fixes limited to tenants+storefront entrypoints; isolation tests for current features only; Principle III branding deferred as interim GAP.
