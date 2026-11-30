@@ -16,14 +16,12 @@
 
 ## Summary counts
 
-_Pending T006 (findings fill). Placeholders until each rule has `ComplianceFinding.status`._
-
-| Status          | Count                |
-| --------------- | -------------------- |
-| PASS            | TBD                  |
-| GAP             | TBD                  |
-| VIOLATION       | TBD                  |
-| **Total rules** | **10** (minimum set) |
+| Status          | Count  |
+| --------------- | ------ |
+| PASS            | 6      |
+| GAP             | 4      |
+| VIOLATION       | 0      |
+| **Total rules** | **10** |
 
 ## Constitution rules (catalog)
 
@@ -44,11 +42,20 @@ Each row is a `ConstitutionRule` (`data-model.md`: `id`, `principle`, `statement
 
 ## Findings table
 
-_Filled in **T006**. Columns follow `ComplianceFinding` (`rule_id`, `status`, `surfaces`, `evidence`, `disposition`, plus deferral fields in T007)._
+Columns follow `ComplianceFinding` (`rule_id`, `status`, `surfaces`, `evidence`, `disposition`). Full `deferral_rationale` / `residual_risk` for deferred rows → **T007**.
 
-| Rule ID          | Constitution reference | Status | Surfaces | Evidence | Disposition | Deferral / notes |
-| ---------------- | ---------------------- | ------ | -------- | -------- | ----------- | ---------------- |
-| _(pending T006)_ |                        |        |          |          |             |                  |
+| Rule ID (`ComplianceFinding.rule_id`) | Constitution reference          | Status (`ComplianceFinding.status`) | Surfaces (`ComplianceFinding.surfaces`)                                                                                 | Evidence (`ComplianceFinding.evidence`)                                                                                                                                  | Disposition (`ComplianceFinding.disposition`) | Deferral / notes                                                          |
+| ------------------------------------- | ------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------- | ------------------------------------------------------------------------- |
+| `P-I-tenant-aware`                    | Principle I — TenantAwareModel  | PASS                                | `commerce/tenants/models.py`, `commerce/tenants/tests/conftest.py`                                                      | `TenantAwareModel` exists; identity models use `models.Model` by design. No shipped catalog/order models that bypass the base.                                           | `n/a`                                         | Catalog/orders not built — not a VIOLATION                                |
+| `P-I-query-managers`                  | Principle I — Query managers    | PASS                                | `commerce/tenants/managers.py`, `context_processors.py`, `config/urls.py`, storefront templates                         | Grep: `.all_objects` only on model definition + tests; no storefront/merchant call sites.                                                                                | `n/a`                                         | Platform `all_objects` remains allowed for admin                          |
+| `P-II-layering`                       | Principle II — Thin views       | PASS                                | `config/urls.py`, `commerce/tenants/context_processors.py`, `commerce/templates/pages/home.html`                        | Home is bare `TemplateView`; processors only expose `request.store` + settings logo. No fat ORM in templates.                                                            | `n/a`                                         | Empty selectors/services would violate YAGNI                              |
+| `P-III-branding`                      | Principle III — Branding        | GAP                                 | `config/settings/base.py`, `commerce/tenants/context_processors.py`, `commerce/templates/partials/hero_carousel.html`   | Logo via `STOREFRONT_BRAND_LOGO_URL`; carousel hard-coded Unsplash URLs — not per-store DB config.                                                                       | `deferred`                                    | Clarification: no branding schema in TK-00 (detail in T007)               |
+| `P-III-responsive`                    | Principle III — Responsive      | GAP                                 | `commerce/templates/partials/store_hero_nav.html`, `commerce/templates/base.html`, `commerce/static/css/storefront.css` | Category menu uses `d-none d-md-flex` (hidden below `md`); no mobile category access.                                                                                    | `deferred`                                    | Clarification: document only, no UI fixes (detail in T007)                |
+| `P-IV-isolation-tests`                | Principle IV — Isolation tests  | GAP                                 | `commerce/tenants/tests/test_tenants.py`, `test_middleware.py`, `test_managers.py`, `test_access.py`, `audit-notes.md`  | Strong base (host→store, inactive 404, cross-store ORM, membership matrix). Gaps G1–G2: home soft-delete 404 integration; explicit no-`.all_objects` on storefront path. | `in_scope`                                    | Remediations T017–T019; no future-domain placeholders                     |
+| `P-V-yagni`                           | Principle V — YAGNI             | PASS                                | `specs/tk-00-constitution-audit/spec.md`, clarifications, deferred branding/UI                                          | Ticket defers product-sized branding/UI and avoids empty selector modules.                                                                                               | `n/a`                                         | —                                                                         |
+| `QG-docstrings`                       | Quality Gate — NumPy docs/types | GAP                                 | `commerce/tenants/middleware.py`, `utils.py`, `managers.py`, `context_processors.py`, `access.py`, `models.py`          | Public entrypoints often lack NumPy `Parameters`/`Returns`/`Raises` sections.                                                                                            | `in_scope`                                    | Fix tenants + storefront entrypoints only (T009–T014); portfolio deferred |
+| `QG-pep8`                             | Quality Gate — PEP 8            | PASS                                | `commerce/tenants/**`, pre-commit (black/flake8/isort)                                                                  | Audited surfaces under pre-commit; baseline tenants/portfolio tests green (88 passed). No PEP 8 VIOLATION spotted on skim.                                               | `n/a`                                         | —                                                                         |
+| `STACK-orm-auth`                      | Stack — ORM & auth              | PASS                                | `commerce/tenants/middleware.py`, `managers.py`, `commerce/users/`                                                      | Host resolution and tenant queries use Django ORM; auth is Django user model — not Supabase Auth on storefront.                                                          | `n/a`                                         | —                                                                         |
 
 ## Residual risk
 
