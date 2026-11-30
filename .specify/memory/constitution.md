@@ -19,6 +19,8 @@ Follow a pragmatic layered structure (inspired by the HackSoft Django Styleguide
 
 Store visual identity (logos in light/dark variants, top utility bar announcements, social links, hero carousel slides with per-slide background theme `dark`/`light`, and color tokens) MUST be stored per `Store` in the database and injected via context processors and CSS variables. Corporate logos MUST remain decoupled from promotional banner images so merchants can update campaigns independently.
 
+- **Mobile & Tablet Responsiveness (Bootstrap 5)**: All rendered HTML views and storefront templates MUST be responsive for mobile phones and tablets using Bootstrap 5 grid breakpoints, responsive utilities, and `.table-responsive` containers where applicable, with zero horizontal overflow and touch-friendly interactive controls.
+
 ### IV. Tenant Isolation & Contract Testing (NON-NEGOTIABLE)
 
 Every new feature MUST include automated `pytest` tests verifying cross-tenant isolation: data created under Store A must never be readable, modifiable, or leaking into Store B's storefront or API responses. Payment webhooks and state-changing actions require integration tests covering signature validation, idempotency, and failure states.
