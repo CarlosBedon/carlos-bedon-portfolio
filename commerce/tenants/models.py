@@ -30,7 +30,20 @@ class StoreQuerySet(models.QuerySet):
     SQL, and the store foreign keys cascade to domains and memberships.
     """
 
-    def delete(self):
+    def delete(self) -> tuple[int, dict[str, int]]:
+        """Soft-delete matching stores by setting ``deleted_at``.
+
+        Returns
+        -------
+        tuple[int, dict[str, int]]
+            Django-style ``(count, {model_label: count})``, or ``(0, {})``.
+
+        Raises
+        ------
+        TypeError
+            If the queryset is sliced, uses ``distinct(*fields)``,
+            ``values()``, or a combined query.
+        """
         self._not_support_combined_queries("delete")
         if self.query.is_sliced:
             message = "Cannot use 'limit' or 'offset' with delete()."
@@ -106,6 +119,25 @@ class Store(models.Model):
         return f"{self.name} ({self.slug})"
 
     def delete(self, using=None, keep_parents=False):  # noqa: FBT002
+        """Soft-delete this store via the queryset ``delete()``.
+
+        Parameters
+        ----------
+        using : str or None, optional
+            Database alias; defaults to the write router.
+        keep_parents : bool, optional
+            Accepted for Django API compatibility; unused for soft delete.
+
+        Returns
+        -------
+        tuple[int, dict[str, int]]
+            Soft-delete count mapping from ``StoreQuerySet.delete``.
+
+        Raises
+        ------
+        ValueError
+            If the primary key is unset.
+        """
         if not self._is_pk_set():
             message = (
                 f"{self._meta.object_name} object can't be deleted because its "
@@ -118,7 +150,13 @@ class Store(models.Model):
         return deleted
 
     def soft_delete(self, using=None) -> None:
-        """Mark the store deleted without removing related rows."""
+        """Mark the store deleted without removing related rows.
+
+        Parameters
+        ----------
+        using : str or None, optional
+            Database alias forwarded to ``delete``.
+        """
         self.delete(using=using)
 
     @property
@@ -129,6 +167,11 @@ class Store(models.Model):
         has a ``Store`` must read it, or call the helpers in
         ``commerce.tenants.access``. The default manager still
         returns soft-deleted stores.
+
+        Returns
+        -------
+        bool
+            ``True`` when ``deleted_at`` is null and status is active.
         """
         return self.deleted_at is None and self.status == self.Status.ACTIVE
 
@@ -171,6 +214,15 @@ class StoreDomain(models.Model):
         return self.domain
 
     def save(self, *args, **kwargs):
+        """Normalize the domain and enforce a single primary per store.
+
+        Parameters
+        ----------
+        *args
+            Positional arguments for Django ``Model.save``.
+        **kwargs
+            Keyword arguments for Django ``Model.save`` (including ``using``).
+        """
         self.domain = normalize_domain(self.domain)
         using = kwargs.get("using") or router.db_for_write(
             self.__class__,
@@ -188,7 +240,14 @@ class StoreDomain(models.Model):
                 previous.update(is_primary=False)
             super().save(*args, **kwargs)
 
-    def clean(self):
+    def clean(self) -> None:
+        """Normalize ``domain`` during model validation.
+
+        Raises
+        ------
+        ValidationError
+            Propagated from ``normalize_domain`` when the host is invalid.
+        """
         super().clean()
         self.domain = normalize_domain(self.domain)
 
@@ -264,6 +323,20 @@ class TenantAwareModel(models.Model):
         abstract = True
 
     def save(self, *args, **kwargs):
+        """Persist the row after assigning the active request store if needed.
+
+        Parameters
+        ----------
+        *args
+            Positional arguments for Django ``Model.save``.
+        **kwargs
+            Keyword arguments for Django ``Model.save``.
+
+        Raises
+        ------
+        ValueError
+            If ``assign_active_store`` cannot resolve a store for insert.
+        """
         assigned = assign_active_store(self)
         update_fields = kwargs.get("update_fields")
         if assigned and update_fields is not None:

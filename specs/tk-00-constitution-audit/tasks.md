@@ -73,13 +73,13 @@
 ### Implementation for User Story 2
 
 - [x] T009 [P] [US2] Bring public APIs in `commerce/tenants/middleware.py` to English NumPy docstrings (`Parameters`/`Returns`/`Raises` where applicable) and type annotations on public interfaces (`TenantResolutionMiddleware`, `_is_admin_request`, `_store_for_request`)
-- [ ] T010 [P] [US2] Bring public APIs in `commerce/tenants/utils.py` to NumPy docstrings + complete annotations on `normalize_domain`, `get_current_store`, `set_current_store`, `reset_current_store`
-- [ ] T011 [P] [US2] Bring public APIs in `commerce/tenants/managers.py` to NumPy docstrings + annotations on `assign_active_store`, `TenantQuerySet`, `TenantManager` public methods
-- [ ] T012 [P] [US2] Bring public APIs in `commerce/tenants/context_processors.py` to NumPy docstrings + annotations on `current_store` and `storefront`
-- [ ] T013 [US2] Bring public APIs in `commerce/tenants/access.py` to NumPy docstrings + annotations on exported helpers (`stores_for_member`, `get_store_for_member`, `active_membership`, `can_enter_merchant`, `merchant_allows`, `user_can_manage_store`, and related public callables)
-- [ ] T014 [US2] Bring public methods on tenant models in `commerce/tenants/models.py` (`Store`, `StoreDomain`, `StoreMembership`, `TenantAwareModel` public methods such as `delete`/`soft_delete`/`is_publishable`/`save`/`clean`) to NumPy docstring sections where missing, without schema changes
-- [ ] T015 [US2] If `audit-notes.md` / report marks `P-II-layering` as unjustified fat ORM in an entrypoint, extract the minimal selector/service into `commerce/tenants/selectors.py` or `commerce/tenants/services.py` per Principle II; otherwise document N/A in report and skip code (YAGNI) — do not create empty modules
-- [ ] T016 [US2] Update `specs/tk-00-constitution-audit/compliance-report.md` findings for `QG-docstrings` / `QG-pep8` / `P-II-layering` after standards work: set `ComplianceFinding.status` to `PASS` or remaining `GAP`, keep `ComplianceFinding.disposition` accurate, and refresh Remediation index (`RemediationTask.verification`, `RemediationTask.commit_suggestion`)
+- [x] T010 [P] [US2] Bring public APIs in `commerce/tenants/utils.py` to NumPy docstrings + complete annotations on `normalize_domain`, `get_current_store`, `set_current_store`, `reset_current_store`
+- [x] T011 [P] [US2] Bring public APIs in `commerce/tenants/managers.py` to NumPy docstrings + annotations on `assign_active_store`, `TenantQuerySet`, `TenantManager` public methods
+- [x] T012 [P] [US2] Bring public APIs in `commerce/tenants/context_processors.py` to NumPy docstrings + annotations on `current_store` and `storefront`
+- [x] T013 [US2] Bring public APIs in `commerce/tenants/access.py` to NumPy docstrings + annotations on exported helpers (`stores_for_member`, `get_store_for_member`, `active_membership`, `can_enter_merchant`, `merchant_allows`, `user_can_manage_store`, and related public callables)
+- [x] T014 [US2] Bring public methods on tenant models in `commerce/tenants/models.py` (`Store`, `StoreDomain`, `StoreMembership`, `TenantAwareModel` public methods such as `delete`/`soft_delete`/`is_publishable`/`save`/`clean`) to NumPy docstring sections where missing, without schema changes
+- [x] T015 [US2] If `audit-notes.md` / report marks `P-II-layering` as unjustified fat ORM in an entrypoint, extract the minimal selector/service into `commerce/tenants/selectors.py` or `commerce/tenants/services.py` per Principle II; otherwise document N/A in report and skip code (YAGNI) — do not create empty modules
+- [x] T016 [US2] Update `specs/tk-00-constitution-audit/compliance-report.md` findings for `QG-docstrings` / `QG-pep8` / `P-II-layering` after standards work: set `ComplianceFinding.status` to `PASS` or remaining `GAP`, keep `ComplianceFinding.disposition` accurate, and refresh Remediation index (`RemediationTask.verification`, `RemediationTask.commit_suggestion`)
 
 **Checkpoint**: Safe standards remediations done; UI/branding untouched
 
