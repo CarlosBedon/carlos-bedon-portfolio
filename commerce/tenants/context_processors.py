@@ -1,3 +1,6 @@
+from django.conf import settings
+
+
 def current_store(request):
     """Expose the store resolved for this request.
 
@@ -6,3 +9,8 @@ def current_store(request):
     attribute, so templates receive ``None`` instead of an error.
     """
     return {"current_store": getattr(request, "store", None)}
+
+
+def storefront(request):
+    """Expose storefront assets served from Supabase public storage."""
+    return {"brand_logo_url": settings.STOREFRONT_BRAND_LOGO_URL}
