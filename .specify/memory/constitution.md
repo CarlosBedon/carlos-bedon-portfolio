@@ -29,7 +29,8 @@ Build skeleton structures and core domain models cleanly before introducing prem
 
 ## Technology Stack & Architecture Constraints
 
-- **Backend**: Python, Django (Cookiecutter architecture), Django REST Framework (DRF), PostgreSQL (Supabase).
+- **Backend & Database**: Python, Django (Cookiecutter architecture), Django REST Framework (DRF), and PostgreSQL hosted on Supabase. All database queries and migrations MUST go strictly through Django's ORM (never bypass `TenantAwareModel` using direct Supabase REST/client calls).
+- **Authentication & Media Storage**: Authentication is handled natively via Django (`users.User`), not Supabase Auth. Static/media assets (product images, logos, banners) use S3-compatible storage (Supabase Storage via `django-storages`) rather than ephemeral local disk storage in production.
 - **Async & Caching**: Celery + Redis for background tasks (notifications, async order processing).
 - **Frontend**: Django Templates, Bootstrap 5, Bootstrap Icons, HTMX.
 - **Domain Model Anchors**:
@@ -41,11 +42,18 @@ Build skeleton structures and core domain models cleanly before introducing prem
 ## Development Workflow & Quality Gates
 
 - **Spec-Driven Workflow**: No feature code is written before completing `/speckit.specify` (functional requirements) and `/speckit.plan` (models, endpoints, templates).
+- **Ticket-Scoped Incremental Delivery**: Work strictly one ticket at a time (`specs/<ticket-id>-<slug>/`). Never refactor or modify existing modules outside the active ticket's scope without explicit prior approval.
+- **Human-in-the-Loop Code & Test Gate (NON-NEGOTIABLE)**:
+  - During `/speckit.implement`, implement at most ONE logical task or milestone at a time, including its corresponding `pytest` tests, and **STOP** for human review.
+  - Present a concise summary of modified files and test execution results, then wait for explicit user approval before proceeding to the next task or marking tasks complete.
+- **Zero Autonomous Git Operations & Commit Suggestions (NON-NEGOTIABLE)**:
+  - The AI agent MUST NEVER execute `git commit`, `git push`, `git reset`, or branch-switching commands. All commits are executed manually by the human developer after reviewing the diff and passing tests.
+  - Because the repository follows atomic commits aligned with `tasks.md` milestones (keeping each commit self-contained with passing migrations and tests), every time the agent stops for human review after completing a task, it MUST suggest a ready-to-copy Conventional Commit message using the format `<type>(<scope>): <imperative description>` (e.g., `feat(models): ...`, `feat(services): ...`, `feat(views): ...`, `refactor(selectors): ...`, `test(tenants): ...`, `docs(specs): ...`).
 - **Database Migrations**: Every schema change must include clean migrations with explicit `UniqueConstraint` definitions scoped by `store` (e.g., unique `slug` per `store`, never globally unique across tenants).
-- **Code Standards**: Follow PEP 8, type annotations on public interfaces, and Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`).
+- **Code Standards & Documentation**: Follow PEP 8 and type annotations on public interfaces. Every function, method, service, selector, and view MUST include a clear docstring written in English following the NumPy docstring style (`Parameters`, `Returns`, `Raises` when applicable).
 
 ## Governance
 
-This Constitution supersedes ad-hoc prompting practices and serves as the mandatory architectural guardrail for AI-assisted code generation in Cursor. Any deviation from Principle I (Multi-Tenant Isolation) or Principle II (Service-Layer Architecture) requires an explicit documented amendment here before implementation.
+This Constitution supersedes ad-hoc prompting practices and serves as the mandatory architectural guardrail for AI-assisted code generation in Cursor. Any deviation from Principle I (Multi-Tenant Isolation) or Principle II (Service-Layer, Selectors & Thin Views Architecture) requires an explicit documented amendment here before implementation.
 
 **Version**: 1.0.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29
