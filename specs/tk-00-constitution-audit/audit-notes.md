@@ -2,7 +2,7 @@
 
 **Date**: 2026-11-29
 **Branch**: `feat_speckit_spec`
-**Tasks**: T003 (surfaces + grep); T004 inventory deferred until next approved task
+**Tasks**: T003 (surfaces + grep) ✓; T004 (isolation test inventory) ✓
 **Baseline pytest (T002)**: see Session log below
 
 ## Surfaces in scope
@@ -60,10 +60,79 @@
 | T001 | PASS — all listed Speckit artifacts present under `specs/tk-00-constitution-audit/`                                                                                            |
 | T002 | PASS — `docker compose -f docker-compose.local.yml run --rm django pytest commerce/tenants/tests commerce/apps/portfolio/tests.py -q` → **88 passed** (6 staticfiles warnings) |
 | T003 | PASS — this evidence worksheet created                                                                                                                                         |
+| T004 | PASS — isolation test inventory + current-feature gaps listed below                                                                                                            |
 
-## Candidate gaps for later tasks (preview; formalize in T004)
+## Isolation test inventory (T004)
 
-1. Explicit home test that soft-deleted store is 404 (middleware unit test exists: `test_deleted_store_is_a_404`; confirm home integration coverage).
-2. Explicit assertion that storefront path never uses `.all_objects`.
-3. NumPy docstring coverage on entrypoints (US2).
-4. Mobile nav / branding — deferred residual risk only.
+Coverage for **shipped** tenancy/storefront behavior only. No catalog/payment/webhook placeholders.
+
+### `commerce/tenants/tests/test_tenants.py` (home / host integration)
+
+| Test                                         | Behavior covered                                         |
+| -------------------------------------------- | -------------------------------------------------------- |
+| `test_registered_domain_resolves_the_store`  | Host → store on home; chrome/carousel markers            |
+| `test_unknown_domain_is_a_404`               | Unknown host → 404                                       |
+| `test_inactive_store_is_a_404`               | Inactive store → 404 on home                             |
+| `test_store_a_cannot_read_rows_from_store_b` | Cross-store ORM isolation via probe + `TenantAwareModel` |
+
+### `commerce/tenants/tests/test_middleware.py`
+
+| Test                                                 | Behavior covered                  |
+| ---------------------------------------------------- | --------------------------------- |
+| `test_host_with_port_resolves_the_active_store`      | Host+port resolution              |
+| `test_unknown_host_is_a_bare_404_and_clears_context` | Unknown host + ContextVar cleared |
+| `test_inactive_store_is_a_404`                       | Inactive via middleware           |
+| `test_deleted_store_is_a_404`                        | Soft-deleted store via middleware |
+| `test_admin_is_reachable_without_a_store_domain`     | Admin exempt from tenant host     |
+
+### `commerce/tenants/tests/test_managers.py`
+
+| Test                                                     | Behavior covered                   |
+| -------------------------------------------------------- | ---------------------------------- |
+| `test_default_manager_is_empty_without_a_request_store`  | No request store → empty `objects` |
+| `test_default_manager_returns_only_the_request_store`    | Scoped reads                       |
+| `test_save_uses_the_request_store_when_none_was_set`     | Auto-assign store on save          |
+| `test_save_and_bulk_create_refuse_a_row_without_a_store` | Refuse unscoped writes             |
+| `test_bulk_create_assigns_the_request_store`             | bulk_create assigns store          |
+
+### `commerce/tenants/tests/test_access.py` (membership / merchant matrix)
+
+Covers admin vs collaborator, inactive membership, inactive/deleted store manage/publish, cross-store by id, superuser/staff without membership, role matrix, `merchant_allows`, anonymous empty store list. **Strong** for membership isolation; not a public-home HTML contract.
+
+### `commerce/tenants/tests/test_models.py`
+
+Store/domain/membership constraints, soft-delete keeps related rows, queryset logical delete, collector hard-delete cascades. Supports Principle I identity integrity.
+
+### `commerce/tenants/tests/test_mixins.py`
+
+Role-gated views: missing/inactive/deleted store 404, login redirect, wrong role 404, cross-store 404, superuser-without-membership open, staff-without-membership 404.
+
+### `commerce/tenants/tests/test_admin.py`
+
+Admin registration, soft-delete via admin keeps domains/memberships.
+
+### `commerce/tenants/tests/test_context_processors.py`
+
+`current_store` None without attribute; templates receive `request.store`.
+
+### `commerce/tenants/tests/test_domains.py`
+
+`normalize_domain` accept/reject.
+
+### Related (outside tenants package)
+
+| File                               | Note                                                         |
+| ---------------------------------- | ------------------------------------------------------------ |
+| `commerce/apps/portfolio/tests.py` | Home logo smoke (`STOREFRONT_BRAND_LOGO_URL`); not isolation |
+
+## Candidate current-feature gaps (in-scope for US3 / FR-007a)
+
+| ID  | Gap                                                                                                          | Why it matters                                                                                                         | Suggested remediation task       |
+| --- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| G1  | No **home** integration test that a **soft-deleted** store’s domain returns 404                              | Middleware covers it (`test_deleted_store_is_a_404`); home path only asserts inactive, not deleted                     | T017                             |
+| G2  | No explicit test that storefront/home path does not use `.all_objects` for reads                             | Principle I: unrestricted managers banned on storefront; today only implicit (no call sites + manager tests)           | T018                             |
+| G3  | No home-level assert that membership/merchant helpers cannot leak Store B into Store A’s public home context | Access matrix is strong; public home only uses `request.store` — low risk; add only if audit wants belt-and-suspenders | T019 (optional if evidence weak) |
+
+**Out of scope (do not add in TK-00):** catalog product isolation, payment webhook signature/idempotency, DRF checkout, failing placeholders for future domains.
+
+**Deferred (not test gaps):** mobile nav UI (P-III-responsive), DB branding (P-III-branding), NumPy docs (US2 / `QG-docstrings`).

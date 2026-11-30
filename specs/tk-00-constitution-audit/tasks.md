@@ -39,7 +39,7 @@
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
 - [x] T003 Create evidence worksheet `specs/tk-00-constitution-audit/audit-notes.md` listing surfaces for Principle I–V and quality gates (paths under `commerce/tenants/`, `commerce/templates/partials/`, `commerce/static/css/storefront.css`, `config/settings/base.py`, `config/urls.py`) with grep notes for `TenantAwareModel`, `.all_objects`, selectors/services absence, `STOREFRONT_BRAND_LOGO_URL`, hard-coded carousel URLs, and `d-none d-md-flex` mobile menu
-- [ ] T004 Enumerate existing isolation tests by file in `specs/tk-00-constitution-audit/audit-notes.md` (`commerce/tenants/tests/test_tenants.py`, `test_access.py`, `test_managers.py`, `test_middleware.py`, `test_models.py`, related) and list candidate current-feature gaps (no catalog/payment placeholders)
+- [x] T004 Enumerate existing isolation tests by file in `specs/tk-00-constitution-audit/audit-notes.md` (`commerce/tenants/tests/test_tenants.py`, `test_access.py`, `test_managers.py`, `test_middleware.py`, `test_models.py`, related) and list candidate current-feature gaps (no catalog/payment placeholders)
 
 **Checkpoint**: Foundation ready — US1 can author the compliance report from `audit-notes.md`
 
