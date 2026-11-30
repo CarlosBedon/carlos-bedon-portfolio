@@ -51,6 +51,7 @@ Build skeleton structures and core domain models cleanly before introducing prem
   - Because the repository follows atomic commits aligned with `tasks.md` milestones (keeping each commit self-contained with passing migrations and tests), every time the agent stops for human review after completing a task, it MUST suggest a ready-to-copy Conventional Commit message using the format `<type>(<scope>): <imperative description>` (e.g., `feat(models): ...`, `feat(services): ...`, `feat(views): ...`, `refactor(selectors): ...`, `test(tenants): ...`, `docs(specs): ...`).
 - **Database Migrations**: Every schema change must include clean migrations with explicit `UniqueConstraint` definitions scoped by `store` (e.g., unique `slug` per `store`, never globally unique across tenants).
 - **Code Standards & Documentation**: Follow PEP 8 and type annotations on public interfaces. Every function, method, service, selector, and view MUST include a clear docstring written in English following the NumPy docstring style (`Parameters`, `Returns`, `Raises` when applicable).
+- **Branching Strategy (`develop` -> `main`)**: `develop` is the primary integration branch. Every ticket or feature branch MUST be created from `develop` (e.g., `feat/<ticket-id>-<slug>`) and merged back into `develop` first. Direct commits or merges to `main` from feature branches are forbidden; `main` only receives tested, release-ready merges from `develop`.
 
 ## Governance
 
