@@ -6,12 +6,14 @@
 
 Every business model belonging to a specific store (catalog, orders, branding, banners, payments) MUST inherit from `commerce.tenants.models.TenantAwareModel`. Direct inheritance from `django.db.models.Model` is strictly forbidden for tenant-scoped data. Default queries MUST rely on `TenantManager` (`Model.objects`) to guarantee automatic filtering by the active request store. Use of `.all_objects` is prohibited in storefront views and merchant panels, restricted exclusively to platform-level admin operations and unauthenticated payment webhooks.
 
-### II. Service-Layer & Thin Views Architecture
+### II. Service-Layer, Selectors & Thin Views Architecture
 
-Business logic, external API integrations (payment gateways, cloud storage), and multi-step transactions MUST live in dedicated `services.py` modules, never inside views, serializers, or templates.
+Follow a pragmatic layered structure (inspired by the HackSoft Django Styleguide) adapted to the complexity of each feature:
 
-- **API Endpoints**: Client-facing checkout and state transitions use DRF `ViewSets` with explicit `@action` decorators. Asynchronous payment gateway callbacks (webhooks) MUST use standalone `APIView` classes with custom signature-verification permissions (`BasePermission`) and no session authentication.
-- **Storefront UI**: Public store pages use server-rendered Django Templates, Bootstrap 5, and HTMX for progressive interactivity without heavy SPA overhead.
+- **Models (`models.py`)**: Schema, constraints, intrinsic validation, custom managers/querysets, and simple properties depending only on the model's own state.
+- **Selectors (`selectors.py`)**: Complex read queries, filtering, and queryset optimizations (`select_related`, `prefetch_related`) without side effects.
+- **Services (`services.py`)**: Write operations, state transitions, `@transaction.atomic` workflows, and external API integrations (payment gateways, storage), kept decoupled from HTTP `request`/`response` objects.
+- **Views & APIs (`views.py` / `ViewSets` / `APIView`)**: Thin HTTP layer handling auth/permissions, input validation, calling selectors or services, and returning responses. Client-facing checkout flows use DRF `ViewSets` with `@action`; payment webhooks use standalone `APIView` classes with signature-verification permissions; public storefronts use Django Templates, Bootstrap 5, and HTMX.
 
 ### III. Tenant Branding & Visual Decoupling
 
