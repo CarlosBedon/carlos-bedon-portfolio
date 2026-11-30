@@ -75,4 +75,35 @@ Deferred findings use `data-model.md` `ComplianceFinding.deferral_rationale` and
 
 ## Remediation index
 
-_Filled in **T008** — map `in_scope` findings → `RemediationTask` ids (`kind`, `in_ticket`, verification)._
+Maps each `in_scope` finding to `RemediationTask` rows (`data-model.md`: `id`, `finding_ids`, `kind`, `in_ticket`, `verification`, `commit_suggestion`). Only kinds allowed by [contracts/remediation-disposition.md](./contracts/remediation-disposition.md). Status updates as tasks complete (T016 / T021 / T022).
+
+### In-scope findings → tasks
+
+| Finding (`RemediationTask.finding_ids`)                                       | Task (`RemediationTask.id`) | kind          | in_ticket | verification                                                                                               | commit_suggestion                                                           | Progress |
+| ----------------------------------------------------------------------------- | --------------------------- | ------------- | --------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------- |
+| `QG-docstrings`                                                               | T009                        | `standards`   | `true`    | NumPy docs/types on `commerce/tenants/middleware.py`; existing tenants tests still green                   | `docs(tenants): add NumPy docstrings to middleware`                         | pending  |
+| `QG-docstrings`                                                               | T010                        | `standards`   | `true`    | `commerce/tenants/utils.py` public APIs                                                                    | `docs(tenants): add NumPy docstrings to utils`                              | pending  |
+| `QG-docstrings`                                                               | T011                        | `standards`   | `true`    | `commerce/tenants/managers.py` public APIs                                                                 | `docs(tenants): add NumPy docstrings to managers`                           | pending  |
+| `QG-docstrings`                                                               | T012                        | `standards`   | `true`    | `commerce/tenants/context_processors.py`                                                                   | `docs(tenants): add NumPy docstrings to context processors`                 | pending  |
+| `QG-docstrings`                                                               | T013                        | `standards`   | `true`    | `commerce/tenants/access.py` exported helpers                                                              | `docs(tenants): add NumPy docstrings to access helpers`                     | pending  |
+| `QG-docstrings`                                                               | T014                        | `standards`   | `true`    | Public methods on `commerce/tenants/models.py` (no schema change)                                          | `docs(tenants): add NumPy docstrings to tenant models`                      | pending  |
+| `QG-docstrings` (report refresh; also `QG-pep8` / `P-II-layering` if changed) | T016                        | `docs_report` | `true`    | Update findings rows after US2; re-run `pytest commerce/tenants/tests commerce/apps/portfolio/tests.py -q` | `docs(specs): refresh TK-00 findings after standards`                       | pending  |
+| `P-IV-isolation-tests`                                                        | T017                        | `test`        | `true`    | New/extended test: soft-deleted store cannot serve home                                                    | `test(tenants): assert soft-deleted store home is 404`                      | pending  |
+| `P-IV-isolation-tests`                                                        | T018                        | `test`        | `true`    | Test storefront/home path does not use `.all_objects` for tenant reads                                     | `test(tenants): assert storefront avoids all_objects`                       | pending  |
+| `P-IV-isolation-tests`                                                        | T019                        | `test`        | `true`    | Optional membership→home gap only if still warranted after G1/G2; else document skip in report             | `test(tenants): cover remaining current-feature isolation gap` or skip note | pending  |
+| `P-IV-isolation-tests`                                                        | T020                        | `other`       | `true`    | Production fix only if T017–T019 fail for real behavior bugs; prefer test-only                             | `fix(tenants): …` only if required                                          | pending  |
+| `P-IV-isolation-tests`                                                        | T021                        | `docs_report` | `true`    | Update `P-IV-isolation-tests` status/evidence; keep P-III residual risk                                    | `docs(specs): update P-IV finding after isolation tests`                    | pending  |
+
+### Conditional / not in-scope code
+
+| Finding                          | Task | kind       | in_ticket                                  | Notes                                                                                |
+| -------------------------------- | ---- | ---------- | ------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `P-II-layering` (currently PASS) | T015 | `layering` | `true` only if unjustified fat ORM appears | Else document N/A in report — **do not** create empty `selectors.py` / `services.py` |
+| `P-III-branding`                 | —    | —          | `false`                                    | Deferred — residual risk only                                                        |
+| `P-III-responsive`               | —    | —          | `false`                                    | Deferred — residual risk only                                                        |
+
+### Report delivery tasks (already done this phase)
+
+| Task      | kind          | in_ticket | Progress           |
+| --------- | ------------- | --------- | ------------------ |
+| T005–T008 | `docs_report` | `true`    | **done** (US1 MVP) |
