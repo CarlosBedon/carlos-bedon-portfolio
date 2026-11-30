@@ -59,7 +59,19 @@ Columns follow `ComplianceFinding` (`rule_id`, `status`, `surfaces`, `evidence`,
 
 ## Residual risk
 
-_Filled in **T007** for every `disposition = deferred` (must include branding + mobile UI)._
+Deferred findings use `data-model.md` `ComplianceFinding.deferral_rationale` and `ComplianceFinding.residual_risk` (SC-006). Clarifications: branding schema and storefront UI fixes are out of TK-00.
+
+| Rule ID            | `deferral_rationale`                                                                                                                                            | `residual_risk`                                                                                                                                                                                     | Suggested follow-up ticket                                                                               |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `P-III-branding`   | Spec clarification Option A: keep settings-based logo and hard-coded carousel as interim GAP; no logo FileField, banner models, or branding migration in TK-00. | Merchants cannot yet manage per-store logos/slides/themes in DB; all stores share `STOREFRONT_BRAND_LOGO_URL` and the same Unsplash placeholders until a branding feature lands.                    | `feat/tk-XX-store-branding` (per-store logo variants, announcements, social links, hero slides + themes) |
+| `P-III-responsive` | Spec clarification Option A: audit/document only; no template/CSS/hamburger work in TK-00 after prior desktop mega-menu breakage.                               | On viewports `< md`, category mega-menu is hidden (`d-none d-md-flex`); shoppers lack category navigation on phone; possible utility-bar / overflow polish still unverified in a dedicated UI pass. | `feat/tk-XX-storefront-mobile-nav` (touch-friendly nav without breaking desktop mega-menu)               |
+
+### Related deferred slices (not full-row `deferred`, but residual)
+
+| Related to             | What remains after TK-00                                                                                                             | Suggested follow-up                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
+| `QG-docstrings`        | Portfolio / non-entrypoint modules stay without NumPy docstring sweep (in-ticket fixes limited to tenants + storefront entrypoints). | Optional `chore/docs-portfolio-standards` |
+| `P-IV-isolation-tests` | Catalog, payments, and webhook isolation/idempotency tests wait until those domains exist (no failing placeholders in TK-00).        | With catalog / payments tickets           |
 
 ## Remediation index
 
