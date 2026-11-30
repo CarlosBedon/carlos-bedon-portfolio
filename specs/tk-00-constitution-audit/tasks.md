@@ -72,7 +72,7 @@
 
 ### Implementation for User Story 2
 
-- [ ] T009 [P] [US2] Bring public APIs in `commerce/tenants/middleware.py` to English NumPy docstrings (`Parameters`/`Returns`/`Raises` where applicable) and type annotations on public interfaces (`TenantResolutionMiddleware`, `_is_admin_request`, `_store_for_request`)
+- [x] T009 [P] [US2] Bring public APIs in `commerce/tenants/middleware.py` to English NumPy docstrings (`Parameters`/`Returns`/`Raises` where applicable) and type annotations on public interfaces (`TenantResolutionMiddleware`, `_is_admin_request`, `_store_for_request`)
 - [ ] T010 [P] [US2] Bring public APIs in `commerce/tenants/utils.py` to NumPy docstrings + complete annotations on `normalize_domain`, `get_current_store`, `set_current_store`, `reset_current_store`
 - [ ] T011 [P] [US2] Bring public APIs in `commerce/tenants/managers.py` to NumPy docstrings + annotations on `assign_active_store`, `TenantQuerySet`, `TenantManager` public methods
 - [ ] T012 [P] [US2] Bring public APIs in `commerce/tenants/context_processors.py` to NumPy docstrings + annotations on `current_store` and `storefront`
