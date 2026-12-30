@@ -65,6 +65,7 @@
 | T020      | PASS — no hizo falta arreglo de producción; tests de aislamiento en verde (`4 passed` en `test_storefront_isolation.py`). El 404 de home con soft-delete, el contrato de managers sin filtro y el aislamiento host-vs-membresía ya se cumplen. Sin cambios de UI/branding. |
 | T021      | PASS — `P-IV-isolation-tests` marcado PASS en `compliance-report.md`; el riesgo residual sigue listando `P-III-branding` y `P-III-responsive` diferidos. Conteos: 8 PASS / 2 GAP / 0 VIOLATION.                                                                            |
 | T022      | PASS — índice reconciliado: no queda GAP/VIOLATION `in_scope`; tareas T009–T021 hechas; P-III sigue diferido.                                                                                                                                                              |
+| T023      | PASS — quickstart en [validation-notes.md](./validation-notes.md): artefactos OK; contrato del informe OK; suite actual **92 passed**. T024 sigue pendiente.                                                                                                               |
 
 ## Inventario de tests de aislamiento (T004)
 

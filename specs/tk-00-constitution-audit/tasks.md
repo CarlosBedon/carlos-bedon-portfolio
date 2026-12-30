@@ -117,7 +117,7 @@
 **Propósito**: Validación de estado final entre historias
 
 - [x] T022 Reconciliar el Índice de remediación en `specs/tk-00-constitution-audit/compliance-report.md` para que cada GAP/VIOLATION `in_scope` mapee a una tarea completada o re-diferida de forma explícita (reglas de validación 2–4 de `data-model.md`)
-- [ ] T023 [P] Correr los pasos de validación de `specs/tk-00-constitution-audit/quickstart.md` y adjuntar resultados al Metadatos del informe o a un breve `specs/tk-00-constitution-audit/validation-notes.md`
+- [x] T023 [P] Correr los pasos de validación de `specs/tk-00-constitution-audit/quickstart.md` y adjuntar resultados al Metadatos del informe o a un breve `specs/tk-00-constitution-audit/validation-notes.md`
 - [ ] T024 Confirmar cero diffs en superficies prohibidas (sin ediciones responsive en `commerce/templates/partials/store_hero_nav.html` / `commerce/static/css/storefront.css` para nav móvil; sin migraciones de branding) y anotar la confirmación en `validation-notes.md`
 
 ---

@@ -44,12 +44,14 @@ Si el cambio es solo de estándares: no se exigen aserciones de comportamiento m
 
 ## 5. Checklist de estado final
 
-- [ ] Informe de cumplimiento rellenado y commiteado (humano) en este directorio
-- [ ] `tasks.md` mapea cada GAP/VIOLATION `in_scope`
-- [ ] Tests de aislamiento de huecos de features actuales añadidos y en verde
-- [ ] Remediaciones de docstring NumPy/tipado limitadas a tenants + entrypoints de vitrina
+- [x] Informe de cumplimiento rellenado y commiteado (humano) en este directorio
+- [x] `tasks.md` mapea cada GAP/VIOLATION `in_scope`
+- [x] Tests de aislamiento de huecos de features actuales añadidos y en verde
+- [x] Remediaciones de docstring NumPy/tipado limitadas a tenants + entrypoints de vitrina
 - [ ] Sin diff de UI responsive de vitrina; sin migraciones de branding
-- [ ] Sección de riesgo residual completa (CE-006)
+- [x] Sección de riesgo residual completa (CE-006)
+
+Detalle de T023: [validation-notes.md](./validation-notes.md). El ítem de UI/branding queda para T024.
 
 ## Referencias
 
