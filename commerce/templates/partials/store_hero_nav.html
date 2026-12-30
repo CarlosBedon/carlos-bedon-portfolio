@@ -1,0 +1,74 @@
+{% load i18n %}
+
+<nav class="store-hero-nav" aria-label="{% translate 'Main' %}">
+  <div class="container-fluid px-3 px-md-4">
+    <div class="store-hero-nav__brand text-center">
+      {% if brand_logo_url %}
+        <a href="{% url 'home' %}" class="store-hero-nav__brand-link">
+          <img src="{{ brand_logo_url }}"
+               class="store-hero-nav__logo"
+               alt="{% if current_store %}{{ current_store.name }}{% else %}{% translate 'Store' %}{% endif %}" />
+        </a>
+      {% else %}
+        <a href="{% url 'home' %}"
+           class="store-hero-nav__title text-white text-decoration-none fw-bold">
+          {% if current_store %}
+            {{ current_store.name }}
+          {% else %}
+            {% translate "Store" %}
+          {% endif %}
+        </a>
+      {% endif %}
+    </div>
+    <div class="store-hero-nav__menu d-none d-md-flex justify-content-center align-items-center flex-wrap gap-1 gap-lg-2">
+      {% for n in "12345" %}
+        <div class="dropdown store-hero-nav__item">
+          <a class="nav-link store-hero-nav__link dropdown-toggle text-white text-uppercase"
+             href="#"
+             role="button"
+             data-bs-toggle="dropdown"
+             data-bs-auto-close="outside"
+             aria-expanded="false">{% blocktranslate with num=n %}Category {{ num }}{% endblocktranslate %}</a>
+          <div class="dropdown-menu store-mega-menu border-0 shadow">
+            <div class="store-mega-menu__grid">
+              <div class="store-mega-menu__col">
+                <p class="store-mega-menu__title">{% blocktranslate with num=n %}Group A{{ num }}{% endblocktranslate %}</p>
+                <a class="store-mega-menu__link" href="#">{% translate "Option one" %}</a>
+                <a class="store-mega-menu__link" href="#">{% translate "Option two" %}</a>
+                <a class="store-mega-menu__link" href="#">{% translate "Option three" %}</a>
+                <p class="store-mega-menu__title">{% blocktranslate with num=n %}Group B{{ num }}{% endblocktranslate %}</p>
+                <a class="store-mega-menu__link" href="#">{% translate "Option four" %}</a>
+                <a class="store-mega-menu__link" href="#">{% translate "Option five" %}</a>
+              </div>
+              <div class="store-mega-menu__col">
+                <p class="store-mega-menu__title">{% blocktranslate with num=n %}Group C{{ num }}{% endblocktranslate %}</p>
+                <a class="store-mega-menu__link" href="#">{% translate "Style" %}</a>
+                <a class="store-mega-menu__link" href="#">{% translate "Pro line" %}</a>
+                <a class="store-mega-menu__link" href="#">{% translate "Home" %}</a>
+                <a class="store-mega-menu__link" href="#">{% translate "Travel" %}</a>
+              </div>
+              <div class="store-mega-menu__col">
+                <p class="store-mega-menu__title">{% blocktranslate with num=n %}Group D{{ num }}{% endblocktranslate %}</p>
+                <a class="store-mega-menu__link" href="#">{% translate "Classic" %}</a>
+                <a class="store-mega-menu__link" href="#">{% translate "Premium" %}</a>
+                <a class="store-mega-menu__link" href="#">{% translate "Limited" %}</a>
+              </div>
+              <div class="store-mega-menu__col">
+                <p class="store-mega-menu__title">{% blocktranslate with num=n %}Group E{{ num }}{% endblocktranslate %}</p>
+                <a class="store-mega-menu__link" href="#">{% translate "Daily care" %}</a>
+                <a class="store-mega-menu__link" href="#">{% translate "Repair" %}</a>
+                <a class="store-mega-menu__link" href="#">{% translate "Volume" %}</a>
+                <a class="store-mega-menu__link" href="#">{% translate "Color care" %}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+      <button type="button"
+              class="btn btn-link store-hero-nav__search text-white p-2"
+              aria-label="{% translate 'Search' %}">
+        <i class="bi bi-search fs-5" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</nav>
