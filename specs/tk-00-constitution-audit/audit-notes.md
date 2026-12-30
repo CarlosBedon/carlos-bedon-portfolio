@@ -63,6 +63,7 @@
 | T004      | PASS — isolation test inventory + current-feature gaps listed below                                                                                                                                                              |
 | T017–T019 | PASS — `commerce/tenants/tests/test_storefront_isolation.py` added; suite **92 passed**                                                                                                                                          |
 | T020      | PASS — no production fix required; isolation tests green (`4 passed` on `test_storefront_isolation.py`). Soft-delete home 404, unscoped-manager contract, and host-vs-membership isolation already hold. No UI/branding changes. |
+| T021      | PASS — `P-IV-isolation-tests` marked PASS in `compliance-report.md`; residual risk still lists deferred `P-III-branding` and `P-III-responsive`. Counts: 8 PASS / 2 GAP / 0 VIOLATION.                                           |
 
 ## Isolation test inventory (T004)
 
