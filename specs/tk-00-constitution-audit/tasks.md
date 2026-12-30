@@ -1,202 +1,203 @@
-# Tasks: Constitution Compliance Audit (TK-00)
+# Tareas: Auditoría de cumplimiento de la constitución (TK-00)
 
-**Input**: Design documents from `/specs/tk-00-constitution-audit/`
+**Entrada**: Documentos de diseño en `/specs/tk-00-constitution-audit/`
 
-**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/, quickstart.md
+**Prerrequisitos**: plan.md (obligatorio), spec.md (obligatorio para historias), research.md, data-model.md, contracts/, quickstart.md
 
-**Tests**: Included where the spec requires isolation-test remediations (FR-007a / US3). No future-domain placeholder tests.
+**Tests**: Incluidos donde la spec exige remediaciones de tests de aislamiento (RF-007a / US3). Sin placeholders de dominios futuros.
 
-**Organization**: Tasks are grouped by user story. Constitution gate: implement **one task at a time**, run verification, stop for human approval, suggest a Conventional Commit message (do not `git commit`/`push`).
+**Organización**: Las tareas se agrupan por historia de usuario. Puerta de constitución: implementar **una tarea a la vez**, correr verificación, parar para aprobación humana, sugerir un mensaje Conventional Commit (no hacer `git commit`/`push`).
 
-**Clarification locks**: No storefront UI/CSS/template responsive fixes; no branding/banner schema; standards fixes only on tenants + storefront entrypoints; isolation tests only for current features.
+**Cierres de clarificación**: Sin arreglos responsive de UI/CSS/plantilla de vitrina; sin schema de branding/banners; estándares solo en tenants + entrypoints de vitrina; tests de aislamiento solo de features actuales.
 
-## Format: `[ID] [P?] [Story] Description`
+## Formato: `[ID] [P?] [Historia] Descripción`
 
-- **[P]**: Can run in parallel (different files, no dependencies on incomplete sibling tasks)
-- **[Story]**: US1 / US2 / US3
-- Include exact file paths in descriptions
+- **[P]**: Puede correr en paralelo (archivos distintos, sin dependencias de tareas hermanas incompletas)
+- **[Historia]**: US1 / US2 / US3
+- Incluir rutas exactas de archivo en las descripciones
 
-## Path Conventions
+## Convenciones de rutas
 
 - Specs: `specs/tk-00-constitution-audit/`
-- Code: `commerce/tenants/`, `commerce/templates/`, `config/`
+- Código: `commerce/tenants/`, `commerce/templates/`, `config/`
 
 ---
 
-## Phase 1: Setup (Shared Infrastructure)
+## Fase 1: Setup (infraestructura compartida)
 
-**Purpose**: Confirm feature artifacts and green baseline before audit writes
+**Propósito**: Confirmar artefactos de la feature y línea base en verde antes de escribir la auditoría
 
-- [x] T001 Verify Speckit feature artifacts exist per plan (`specs/tk-00-constitution-audit/spec.md`, `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/compliance-report.md`, `contracts/remediation-disposition.md`)
-- [x] T002 Run baseline pytest for tenants + home smoke (`commerce/tenants/tests`, `commerce/apps/portfolio/tests.py`) and record pass/fail in the session notes before any remediation
-
----
-
-## Phase 2: Foundational (Blocking Prerequisites)
-
-**Purpose**: Collect audit evidence that every user story will consume; no story report or remediation before this completes
-
-**⚠️ CRITICAL**: No user story work can begin until this phase is complete
-
-- [x] T003 Create evidence worksheet `specs/tk-00-constitution-audit/audit-notes.md` listing surfaces for Principle I–V and quality gates (paths under `commerce/tenants/`, `commerce/templates/partials/`, `commerce/static/css/storefront.css`, `config/settings/base.py`, `config/urls.py`) with grep notes for `TenantAwareModel`, `.all_objects`, selectors/services absence, `STOREFRONT_BRAND_LOGO_URL`, hard-coded carousel URLs, and `d-none d-md-flex` mobile menu
-- [x] T004 Enumerate existing isolation tests by file in `specs/tk-00-constitution-audit/audit-notes.md` (`commerce/tenants/tests/test_tenants.py`, `test_access.py`, `test_managers.py`, `test_middleware.py`, `test_models.py`, related) and list candidate current-feature gaps (no catalog/payment placeholders)
-
-**Checkpoint**: Foundation ready — US1 can author the compliance report from `audit-notes.md`
+- [x] T001 Verificar que existen los artefactos Speckit según el plan (`specs/tk-00-constitution-audit/spec.md`, `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/compliance-report.md`, `contracts/remediation-disposition.md`)
+- [x] T002 Correr pytest de línea base de tenants + humo de home (`commerce/tenants/tests`, `commerce/apps/portfolio/tests.py`) y registrar pasa/falla en las notas de sesión antes de cualquier remediación
 
 ---
 
-## Phase 3: User Story 1 - Produce constitution compliance map (Priority: P1) 🎯 MVP
+## Fase 2: Fundacional (prerrequisitos bloqueantes)
 
-**Goal**: Publish a filled compliance report mapping every required constitution rule to PASS/GAP/VIOLATION with dispositions
+**Propósito**: Recoger evidencia de auditoría que consumirá cada historia; ninguna historia puede reportar o remediar antes de completar esto
 
-**Independent Test**: Open `specs/tk-00-constitution-audit/compliance-report.md` and verify all minimum Rule IDs from `contracts/compliance-report.md` appear once with status, surfaces, evidence, and disposition; branding + responsive are deferred
+**⚠️ CRÍTICO**: Ningún trabajo de historia puede empezar hasta completar esta fase
 
-### Implementation for User Story 1
+- [x] T003 Crear hoja de evidencia `specs/tk-00-constitution-audit/audit-notes.md` listando superficies de Principios I–V y quality gates (rutas bajo `commerce/tenants/`, `commerce/templates/partials/`, `commerce/static/css/storefront.css`, `config/settings/base.py`, `config/urls.py`) con notas de grep de `TenantAwareModel`, `.all_objects`, ausencia de selectors/services, `STOREFRONT_BRAND_LOGO_URL`, URLs fijas del carousel y menú móvil `d-none d-md-flex`
+- [x] T004 Enumerar tests de aislamiento existentes por archivo en `specs/tk-00-constitution-audit/audit-notes.md` (`commerce/tenants/tests/test_tenants.py`, `test_access.py`, `test_managers.py`, `test_middleware.py`, `test_models.py`, relacionados) y listar huecos candidatos de features actuales (sin placeholders de catálogo/pagos)
 
-- [x] T005 [US1] Create `specs/tk-00-constitution-audit/compliance-report.md` with Metadata + Summary counts sections per `contracts/compliance-report.md`, defining each `ConstitutionRule` row using `data-model.md` `ConstitutionRule.id`, `ConstitutionRule.principle`, `ConstitutionRule.statement`, and `ConstitutionRule.applicable` for all minimum Rule IDs (`P-I-tenant-aware`, `P-I-query-managers`, `P-II-layering`, `P-III-branding`, `P-III-responsive`, `P-IV-isolation-tests`, `P-V-yagni`, `QG-docstrings`, `QG-pep8`, `STACK-orm-auth`)
-- [x] T006 [US1] Fill the Findings table in `specs/tk-00-constitution-audit/compliance-report.md` for each rule using `data-model.md` `ComplianceFinding.rule_id`, `ComplianceFinding.status` (`PASS`|`GAP`|`VIOLATION`), `ComplianceFinding.surfaces`, `ComplianceFinding.evidence`, and `ComplianceFinding.disposition` (`in_scope`|`deferred`|`n/a`), sourced from `audit-notes.md` and `research.md`
-- [x] T007 [US1] For every finding with `ComplianceFinding.disposition` = `deferred`, set `data-model.md` `ComplianceFinding.deferral_rationale` and `ComplianceFinding.residual_risk` in `specs/tk-00-constitution-audit/compliance-report.md` Residual risk section (must include Principle III branding + mobile/tablet UI; cite clarifications)
-- [x] T008 [US1] Add Remediation index section to `specs/tk-00-constitution-audit/compliance-report.md` mapping each `in_scope` finding to planned task ids, using `data-model.md` `RemediationTask.id`, `RemediationTask.finding_ids`, `RemediationTask.kind` (`docs_report`|`test`|`standards`|`layering`|`other`), and `RemediationTask.in_ticket` = true only where `contracts/remediation-disposition.md` allows
-
-**Checkpoint**: US1 MVP complete — report alone satisfies FR-001/FR-002/SC-001/SC-003 without code changes
-
-**Suggested commit**: `docs(specs): add TK-00 constitution compliance report`
+**Checkpoint**: Base lista — US1 puede redactar el informe desde `audit-notes.md`
 
 ---
 
-## Phase 4: User Story 2 - Apply safe in-scope remediations (Priority: P1)
+## Fase 3: Historia 1 - Producir mapa de cumplimiento de la constitución (Prioridad: P1) 🎯 MVP
 
-**Goal**: Implement safe non-UI remediations for in-scope GAPs (standards on tenants + storefront entrypoints); update report rows when cleared
+**Objetivo**: Publicar un informe rellenado que mapee cada regla requerida a PASS/GAP/VIOLATION con disposiciones
 
-**Independent Test**: Diff limited to allowed modules; `QG-docstrings` / related findings updated; `pytest commerce/tenants/tests commerce/apps/portfolio/tests.py` still green; no template/CSS responsive or branding migration diffs
+**Prueba independiente**: Abrir `specs/tk-00-constitution-audit/compliance-report.md` y verificar que todos los Rule IDs mínimos de `contracts/compliance-report.md` aparecen una vez con estado, superficies, evidencia y disposición; branding + responsive diferidos
 
-### Implementation for User Story 2
+### Implementación de la Historia 1
 
-- [x] T009 [P] [US2] Bring public APIs in `commerce/tenants/middleware.py` to English NumPy docstrings (`Parameters`/`Returns`/`Raises` where applicable) and type annotations on public interfaces (`TenantResolutionMiddleware`, `_is_admin_request`, `_store_for_request`)
-- [x] T010 [P] [US2] Bring public APIs in `commerce/tenants/utils.py` to NumPy docstrings + complete annotations on `normalize_domain`, `get_current_store`, `set_current_store`, `reset_current_store`
-- [x] T011 [P] [US2] Bring public APIs in `commerce/tenants/managers.py` to NumPy docstrings + annotations on `assign_active_store`, `TenantQuerySet`, `TenantManager` public methods
-- [x] T012 [P] [US2] Bring public APIs in `commerce/tenants/context_processors.py` to NumPy docstrings + annotations on `current_store` and `storefront`
-- [x] T013 [US2] Bring public APIs in `commerce/tenants/access.py` to NumPy docstrings + annotations on exported helpers (`stores_for_member`, `get_store_for_member`, `active_membership`, `can_enter_merchant`, `merchant_allows`, `user_can_manage_store`, and related public callables)
-- [x] T014 [US2] Bring public methods on tenant models in `commerce/tenants/models.py` (`Store`, `StoreDomain`, `StoreMembership`, `TenantAwareModel` public methods such as `delete`/`soft_delete`/`is_publishable`/`save`/`clean`) to NumPy docstring sections where missing, without schema changes
-- [x] T015 [US2] If `audit-notes.md` / report marks `P-II-layering` as unjustified fat ORM in an entrypoint, extract the minimal selector/service into `commerce/tenants/selectors.py` or `commerce/tenants/services.py` per Principle II; otherwise document N/A in report and skip code (YAGNI) — do not create empty modules
-- [x] T016 [US2] Update `specs/tk-00-constitution-audit/compliance-report.md` findings for `QG-docstrings` / `QG-pep8` / `P-II-layering` after standards work: set `ComplianceFinding.status` to `PASS` or remaining `GAP`, keep `ComplianceFinding.disposition` accurate, and refresh Remediation index (`RemediationTask.verification`, `RemediationTask.commit_suggestion`)
+- [x] T005 [US1] Crear `specs/tk-00-constitution-audit/compliance-report.md` con secciones de Metadatos + Conteos resumen según `contracts/compliance-report.md`, definiendo cada fila `ConstitutionRule` con `data-model.md` `ConstitutionRule.id`, `ConstitutionRule.principle`, `ConstitutionRule.statement` y `ConstitutionRule.applicable` para todos los Rule IDs mínimos (`P-I-tenant-aware`, `P-I-query-managers`, `P-II-layering`, `P-III-branding`, `P-III-responsive`, `P-IV-isolation-tests`, `P-V-yagni`, `QG-docstrings`, `QG-pep8`, `STACK-orm-auth`)
+- [x] T006 [US1] Rellenar la tabla de hallazgos en `specs/tk-00-constitution-audit/compliance-report.md` para cada regla usando `data-model.md` `ComplianceFinding.rule_id`, `ComplianceFinding.status` (`PASS`|`GAP`|`VIOLATION`), `ComplianceFinding.surfaces`, `ComplianceFinding.evidence` y `ComplianceFinding.disposition` (`in_scope`|`deferred`|`n/a`), a partir de `audit-notes.md` y `research.md`
+- [x] T007 [US1] Para cada hallazgo con `ComplianceFinding.disposition` = `deferred`, fijar `data-model.md` `ComplianceFinding.deferral_rationale` y `ComplianceFinding.residual_risk` en la sección Riesgo residual de `specs/tk-00-constitution-audit/compliance-report.md` (debe incluir branding del Principio III + UI móvil/tablet; citar clarificaciones)
+- [x] T008 [US1] Añadir sección Índice de remediación a `specs/tk-00-constitution-audit/compliance-report.md` mapeando cada hallazgo `in_scope` a ids de tarea planificados, usando `data-model.md` `RemediationTask.id`, `RemediationTask.finding_ids`, `RemediationTask.kind` (`docs_report`|`test`|`standards`|`layering`|`other`) y `RemediationTask.in_ticket` = true solo donde `contracts/remediation-disposition.md` lo permite
 
-**Checkpoint**: Safe standards remediations done; UI/branding untouched
+**Checkpoint**: MVP de US1 completo — el informe solo satisface RF-001/RF-002/CE-001/CE-003 sin cambios de código
 
-**Suggested commits** (per task or small group): `docs(tenants): add NumPy docstrings to middleware` / `docs(tenants): ...`
+**Commit sugerido**: `docs(specs): add TK-00 constitution compliance report`
 
 ---
 
-## Phase 5: User Story 3 - Isolation & storefront quality trust (Priority: P2)
+## Fase 4: Historia 2 - Aplicar remediaciones seguras en alcance (Prioridad: P1)
 
-**Goal**: Close isolation-test gaps for shipped behaviors; ensure responsive/branding residual risk remains explicit (no UI code)
+**Objetivo**: Implementar remediaciones seguras no-UI de GAP en alcance (estándares en tenants + entrypoints de vitrina); actualizar filas del informe al cerrarlas
 
-**Independent Test**: New tests fail before implementation then pass; report `P-IV-isolation-tests` updated; `P-III-responsive` / `P-III-branding` remain deferred with residual risk; no changes under `commerce/templates/` or `commerce/static/css/storefront.css` for responsive fixes
+**Prueba independiente**: Diff limitado a módulos permitidos; hallazgos `QG-docstrings` / relacionados actualizados; `pytest commerce/tenants/tests commerce/apps/portfolio/tests.py` sigue en verde; sin diffs de plantilla/CSS responsive ni migraciones de branding
 
-### Tests for User Story 3 (required by FR-007a)
+### Implementación de la Historia 2
 
-> Write tests first; confirm they fail for missing coverage; then implement only what is needed for current features.
+- [x] T009 [P] [US2] Llevar las APIs públicas de `commerce/tenants/middleware.py` a docstrings NumPy en inglés (`Parameters`/`Returns`/`Raises` cuando aplique) y anotaciones de tipo en interfaces públicas (`TenantResolutionMiddleware`, `_is_admin_request`, `_store_for_request`)
+- [x] T010 [P] [US2] Llevar las APIs públicas de `commerce/tenants/utils.py` a docstrings NumPy + anotaciones completas en `normalize_domain`, `get_current_store`, `set_current_store`, `reset_current_store`
+- [x] T011 [P] [US2] Llevar las APIs públicas de `commerce/tenants/managers.py` a docstrings NumPy + anotaciones en `assign_active_store`, `TenantQuerySet`, métodos públicos de `TenantManager`
+- [x] T012 [P] [US2] Llevar las APIs públicas de `commerce/tenants/context_processors.py` a docstrings NumPy + anotaciones en `current_store` y `storefront`
+- [x] T013 [US2] Llevar las APIs públicas de `commerce/tenants/access.py` a docstrings NumPy + anotaciones en helpers exportados (`stores_for_member`, `get_store_for_member`, `active_membership`, `can_enter_merchant`, `merchant_allows`, `user_can_manage_store` y callables públicos relacionados)
+- [x] T014 [US2] Llevar métodos públicos de modelos de tenant en `commerce/tenants/models.py` (`Store`, `StoreDomain`, `StoreMembership`, métodos públicos de `TenantAwareModel` como `delete`/`soft_delete`/`is_publishable`/`save`/`clean`) a secciones NumPy donde falten, sin cambios de schema
+- [x] T015 [US2] Si `audit-notes.md` / el informe marca `P-II-layering` como ORM gordo injustificado en un entrypoint, extraer el selector/service mínimo a `commerce/tenants/selectors.py` o `commerce/tenants/services.py` según Principio II; si no, documentar N/A en el informe y omitir código (YAGNI) — no crear módulos vacíos
+- [x] T016 [US2] Actualizar hallazgos de `specs/tk-00-constitution-audit/compliance-report.md` para `QG-docstrings` / `QG-pep8` / `P-II-layering` tras el trabajo de estándares: poner `ComplianceFinding.status` en `PASS` o `GAP` restante, mantener `ComplianceFinding.disposition` preciso y refrescar el Índice de remediación (`RemediationTask.verification`, `RemediationTask.commit_suggestion`)
 
-- [x] T017 [P] [US3] Add isolation regression in `commerce/tenants/tests/test_tenants.py` (or new `commerce/tenants/tests/test_storefront_isolation.py`) asserting soft-deleted / non-publishable stores cannot serve home (extend beyond inactive-only if gap in `audit-notes.md`)
-- [x] T018 [P] [US3] Add test proving storefront/home request path does not rely on `.all_objects` for tenant reads (probe or static/contract assertion documented in test module docstring) in `commerce/tenants/tests/test_storefront_isolation.py` or `test_managers.py`
-- [x] T019 [US3] Add any remaining current-feature isolation gap called out in `audit-notes.md` for membership vs public home leakage (only if evidence shows a real gap); place tests in `commerce/tenants/tests/`; do **not** add catalog/payment/webhook skeletons
+**Checkpoint**: Remediaciones seguras de estándares hechas; UI/branding intactos
 
-### Implementation for User Story 3
-
-- [x] T020 [US3] Implement only the production fixes required to make T017–T019 pass (if any); prefer test-only remediations when behavior already correct; **forbid** storefront responsive UI edits and branding schema
-- [x] T021 [US3] Update `specs/tk-00-constitution-audit/compliance-report.md` row `P-IV-isolation-tests` (`ComplianceFinding.status`, `ComplianceFinding.evidence`, `ComplianceFinding.disposition`) and confirm Residual risk still documents deferred `P-III-responsive` + `P-III-branding` with follow-up ticket slugs
-
-**Checkpoint**: Isolation trust improved; deferred UI/branding risks explicit
-
-**Suggested commit**: `test(tenants): close current-feature isolation gaps for TK-00`
+**Commits sugeridos** (por tarea o grupo pequeño): `docs(tenants): add NumPy docstrings to middleware` / `docs(tenants): ...`
 
 ---
 
-## Phase 6: Polish & Cross-Cutting Concerns
+## Fase 5: Historia 3 - Confianza en aislamiento y calidad de vitrina (Prioridad: P2)
 
-**Purpose**: End-state validation across stories
+**Objetivo**: Cerrar huecos de tests de aislamiento de comportamientos publicados; dejar explícito el riesgo residual de responsive/branding (sin código de UI)
 
-- [ ] T022 Reconcile Remediation index in `specs/tk-00-constitution-audit/compliance-report.md` so every `in_scope` GAP/VIOLATION maps to a completed or explicitly re-deferred task (`data-model.md` validation rules 2–4)
-- [ ] T023 [P] Run `specs/tk-00-constitution-audit/quickstart.md` validation steps and attach command outcomes to the report Metadata or a short `specs/tk-00-constitution-audit/validation-notes.md`
-- [ ] T024 Confirm zero diffs for forbidden surfaces (no responsive edits in `commerce/templates/partials/store_hero_nav.html` / `commerce/static/css/storefront.css` for mobile nav; no branding migrations) and note confirmation in `validation-notes.md`
+**Prueba independiente**: Los tests nuevos pasan; el informe actualiza `P-IV-isolation-tests`; `P-III-responsive` / `P-III-branding` siguen diferidos con riesgo residual; sin cambios bajo `commerce/templates/` o `commerce/static/css/storefront.css` por arreglos responsive
 
----
+### Tests de la Historia 3 (exigidos por RF-007a)
 
-## Dependencies & Execution Order
+> Escribir tests primero; confirmar cobertura; luego implementar solo lo necesario para features actuales.
 
-### Phase Dependencies
+- [x] T017 [P] [US3] Añadir regresión de aislamiento en `commerce/tenants/tests/test_tenants.py` (o nuevo `commerce/tenants/tests/test_storefront_isolation.py`) afirmando que tiendas soft-deleted / no publicables no pueden servir home (extender más allá de solo inactiva si el hueco está en `audit-notes.md`)
+- [x] T018 [P] [US3] Añadir test que demuestre que la ruta vitrina/home no depende de `.all_objects` para lecturas de tenant (sonda o aserción estática/contrato documentada en el docstring del módulo) en `commerce/tenants/tests/test_storefront_isolation.py` o `test_managers.py`
+- [x] T019 [US3] Añadir cualquier hueco restante de aislamiento de features actuales citado en `audit-notes.md` para filtración membresía vs home público (solo si la evidencia muestra un hueco real); colocar tests en `commerce/tenants/tests/`; **no** añadir esqueletos de catálogo/pagos/webhooks
 
-- **Setup (Phase 1)**: Start immediately
-- **Foundational (Phase 2)**: After Setup — **BLOCKS** all user stories
-- **US1 (Phase 3)**: After Foundational — MVP report
-- **US2 (Phase 4)**: After US1 report exists (needs `in_scope` findings); standards tasks T009–T012 may run in parallel after T008
-- **US3 (Phase 5)**: After US1 (needs `P-IV` finding); can proceed in parallel with US2 if staffed, but prefer sequential for single-agent human gates
-- **Polish (Phase 6)**: After desired US2/US3 remediations complete
+### Implementación de la Historia 3
 
-### User Story Dependencies
+- [x] T020 [US3] Implementar solo los arreglos de producción necesarios para que pasen T017–T019 (si hay); preferir remediación solo de tests cuando el comportamiento ya es correcto; **prohibido** editar UI responsive de vitrina y schema de branding
+- [x] T021 [US3] Actualizar la fila `P-IV-isolation-tests` de `specs/tk-00-constitution-audit/compliance-report.md` (`ComplianceFinding.status`, `ComplianceFinding.evidence`, `ComplianceFinding.disposition`) y confirmar que el Riesgo residual sigue documentando `P-III-responsive` + `P-III-branding` diferidos con slugs de ticket de seguimiento
 
-- **US1 (P1)**: Foundational only — MVP
-- **US2 (P1)**: Depends on US1 report dispositions
-- **US3 (P2)**: Depends on US1 `P-IV` / residual-risk rows; tests may land without US2
+**Checkpoint**: Confianza de aislamiento mejorada; riesgos diferidos de UI/branding explícitos
 
-### Within Each User Story
-
-- US1: Metadata/rules → findings → residual risk → remediation index
-- US2: Parallel module docstring tasks → access/models → optional layering → report update
-- US3: Failing tests first → minimal fixes → report update
-
-### Parallel Opportunities
-
-- T009–T012 after US1 (different files)
-- T017–T018 after US1 (different test modules/cases)
-- T023 parallel with T022 only if different files
+**Commit sugerido**: `test(tenants): close current-feature isolation gaps for TK-00`
 
 ---
 
-## Parallel Example: User Story 2
+## Fase 6: Pulido y preocupaciones transversales
+
+**Propósito**: Validación de estado final entre historias
+
+- [x] T022 Reconciliar el Índice de remediación en `specs/tk-00-constitution-audit/compliance-report.md` para que cada GAP/VIOLATION `in_scope` mapee a una tarea completada o re-diferida de forma explícita (reglas de validación 2–4 de `data-model.md`)
+- [ ] T023 [P] Correr los pasos de validación de `specs/tk-00-constitution-audit/quickstart.md` y adjuntar resultados al Metadatos del informe o a un breve `specs/tk-00-constitution-audit/validation-notes.md`
+- [ ] T024 Confirmar cero diffs en superficies prohibidas (sin ediciones responsive en `commerce/templates/partials/store_hero_nav.html` / `commerce/static/css/storefront.css` para nav móvil; sin migraciones de branding) y anotar la confirmación en `validation-notes.md`
+
+---
+
+## Dependencias y orden de ejecución
+
+### Dependencias de fase
+
+- **Setup (Fase 1)**: Empezar de inmediato
+- **Fundacional (Fase 2)**: Tras Setup — **BLOQUEA** todas las historias
+- **US1 (Fase 3)**: Tras Fundacional — informe MVP
+- **US2 (Fase 4)**: Tras existir el informe US1 (necesita hallazgos `in_scope`); las tareas de estándares T009–T012 pueden ir en paralelo tras T008
+- **US3 (Fase 5)**: Tras US1 (necesita hallazgo `P-IV`); puede ir en paralelo con US2 si hay gente, pero se prefiere secuencial por puertas humanas de un solo agente
+- **Pulido (Fase 6)**: Tras completar las remediaciones deseadas de US2/US3
+
+### Dependencias de historias
+
+- **US1 (P1)**: Solo Fundacional — MVP
+- **US2 (P1)**: Depende de las disposiciones del informe US1
+- **US3 (P2)**: Depende de las filas `P-IV` / riesgo residual de US1; los tests pueden aterrizar sin US2
+
+### Dentro de cada historia
+
+- US1: Metadatos/reglas → hallazgos → riesgo residual → índice de remediación
+- US2: Tareas paralelas de docstring por módulo → access/models → capas opcionales → actualizar informe
+- US3: Tests primero → arreglos mínimos → actualizar informe
+
+### Oportunidades en paralelo
+
+- T009–T012 tras US1 (archivos distintos)
+- T017–T018 tras US1 (módulos/casos de test distintos)
+- T023 en paralelo con T022 solo si son archivos distintos
+
+---
+
+## Ejemplo paralelo: Historia 2
 
 ```bash
-# After T008 (remediation index) is done:
-Task: "NumPy docs/types in commerce/tenants/middleware.py"
-Task: "NumPy docs/types in commerce/tenants/utils.py"
-Task: "NumPy docs/types in commerce/tenants/managers.py"
-Task: "NumPy docs/types in commerce/tenants/context_processors.py"
+# Tras T008 (índice de remediación):
+Tarea: "Docs/tipos NumPy en commerce/tenants/middleware.py"
+Tarea: "Docs/tipos NumPy en commerce/tenants/utils.py"
+Tarea: "Docs/tipos NumPy en commerce/tenants/managers.py"
+Tarea: "Docs/tipos NumPy en commerce/tenants/context_processors.py"
 ```
 
-## Parallel Example: User Story 3
+## Ejemplo paralelo: Historia 3
 
 ```bash
-# After compliance report exists:
-Task: "Soft-delete/publishability home isolation test"
-Task: "Storefront path must not use all_objects test"
+# Tras existir el informe:
+Tarea: "Test de aislamiento home con soft-delete/publicabilidad"
+Tarea: "Test de que la ruta de vitrina no use all_objects"
 ```
 
 ---
 
-## Implementation Strategy
+## Estrategia de implementación
 
-### MVP First (User Story 1 Only)
+### MVP primero (solo Historia 1)
 
-1. Complete Phase 1–2
-2. Complete Phase 3 (US1 compliance report)
-3. **STOP** for human review — governance baseline delivered
+1. Completar Fases 1–2
+2. Completar Fase 3 (informe de cumplimiento US1)
+3. **PARAR** para revisión humana — línea base de gobernanza entregada
 
-### Incremental Delivery
+### Entrega incremental
 
-1. US1 report → review
-2. US2 standards remediations (one task / human gate) → review
-3. US3 isolation tests → review
-4. Polish / quickstart → ticket complete
+1. Informe US1 → revisión
+2. Remediaciones de estándares US2 (una tarea / puerta humana) → revisión
+3. Tests de aislamiento US3 → revisión
+4. Pulido / quickstart → ticket completo
 
-### Single-agent constitution gate
+### Puerta de constitución con un solo agente
 
-After each task: summarize files + pytest results + suggested Conventional Commit; wait for explicit approval before the next task.
+Tras cada tarea: resumir archivos + resultados pytest + Conventional Commit sugerido; esperar aprobación explícita antes de la siguiente.
 
 ---
 
-## Notes
+## Notas
 
-- Do not implement storefront mobile hamburger or branding FileFields in any task
-- Cite `data-model.md` field names when writing/updating report rows
-- Agent must never `git commit` / `git push` / branch-switch per constitution
-- Suggested commits are for the human only
+- No implementar hamburguesa móvil de vitrina ni FileFields de branding en ninguna tarea
+- Citar nombres de campo de `data-model.md` al escribir/actualizar filas del informe
+- El agente nunca debe `git commit` / `git push` / cambiar de rama según la constitución
+- Los commits sugeridos son solo para el humano
+- Documentación de esta feature pedida en español (2026-12-29)

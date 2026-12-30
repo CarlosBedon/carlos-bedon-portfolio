@@ -1,78 +1,78 @@
-# Data Model: TK-00 Constitution Compliance Audit
+# Modelo de datos: Auditoría de cumplimiento de la constitución TK-00
 
-**Note**: TK-00 introduces **no Django schema changes**. Entities below are documentation/workflow objects used by the compliance report and `tasks.md`.
+**Nota**: TK-00 **no introduce cambios de schema Django**. Las entidades siguientes son objetos de documentación/flujo usados por el informe y `tasks.md`.
 
 ## ConstitutionRule
 
-Represents one auditable unit from `.specify/memory/constitution.md`.
+Representa una unidad auditable de `.specify/memory/constitution.md`.
 
-| Field      | Type   | Rules                                                             |
-| ---------- | ------ | ----------------------------------------------------------------- |
-| id         | string | Stable key, e.g. `P-I`, `P-III-responsive`, `QG-docstrings`       |
-| principle  | string | Core Principle I–V or Quality Gate / stack constraint             |
-| statement  | string | Short restatement of the rule under audit                         |
-| applicable | bool   | False when domain not built yet (still listed; not a silent omit) |
+| Campo      | Tipo   | Reglas                                                                                   |
+| ---------- | ------ | ---------------------------------------------------------------------------------------- |
+| id         | string | Clave estable, p. ej. `P-I`, `P-III-responsive`, `QG-docstrings`                         |
+| principle  | string | Principio central I–V o quality gate / restricción de stack                              |
+| statement  | string | Reformulación breve de la regla auditada                                                 |
+| applicable | bool   | False cuando el dominio aún no está construido (igual se lista; no se omite en silencio) |
 
 ## ComplianceFinding
 
-One row in the compliance report.
+Una fila del informe de cumplimiento.
 
-| Field              | Type         | Rules                                           |
-| ------------------ | ------------ | ----------------------------------------------- |
-| rule_id            | string       | FK-like reference to ConstitutionRule.id        |
-| status             | enum         | `PASS` \| `GAP` \| `VIOLATION`                  |
-| surfaces           | list[string] | Files/modules/templates audited                 |
-| evidence           | string       | Short factual note (what was observed)          |
-| disposition        | enum         | `in_scope` \| `deferred` \| `n/a`               |
-| deferral_rationale | string       | Required when disposition is `deferred`         |
-| residual_risk      | string       | Optional; required for deferred product/UI gaps |
+| Campo              | Tipo         | Reglas                                                  |
+| ------------------ | ------------ | ------------------------------------------------------- |
+| rule_id            | string       | Referencia tipo FK a ConstitutionRule.id                |
+| status             | enum         | `PASS` \| `GAP` \| `VIOLATION`                          |
+| surfaces           | list[string] | Archivos/módulos/plantillas auditados                   |
+| evidence           | string       | Nota factual breve (qué se observó)                     |
+| disposition        | enum         | `in_scope` \| `deferred` \| `n/a`                       |
+| deferral_rationale | string       | Obligatorio cuando disposition es `deferred`            |
+| residual_risk      | string       | Opcional; obligatorio para GAP diferidos de producto/UI |
 
-### Status semantics
+### Semántica de estado
 
-- **PASS**: Current code satisfies the rule for applicable surfaces.
-- **GAP**: Rule not fully met, or not yet applicable because the feature domain is absent — without an active contradiction in shipped code.
-- **VIOLATION**: Shipped code actively contradicts the rule (e.g. storefront using unrestricted query managers).
+- **PASS**: El código actual satisface la regla en las superficies aplicables.
+- **GAP**: La regla no se cumple del todo, o aún no aplica porque falta el dominio de la feature, sin una contradicción activa en código publicado.
+- **VIOLATION**: El código publicado contradice la regla (p. ej. vitrina usando managers de consulta sin filtro).
 
-### Transitions
+### Transiciones
 
-Findings are authored during audit (immutable history in git). Status may change only via a later ticket that remediates and updates the report; TK-00 remediations that clear a GAP should update the same report row to PASS when verification completes.
+Los hallazgos se redactan durante la auditoría (historial inmutable en git). El estado solo cambia en un ticket posterior que remedia y actualiza el informe; las remediaciones de TK-00 que cierran un GAP deben actualizar la misma fila a PASS cuando termina la verificación.
 
 ## RemediationTask
 
-Atomic work item derived from findings (materialized in `tasks.md` by `/speckit.tasks`).
+Ítem atómico derivado de hallazgos (materializado en `tasks.md` por `/speckit.tasks`).
 
-| Field             | Type         | Rules                                                           |
+| Campo             | Tipo         | Reglas                                                          |
 | ----------------- | ------------ | --------------------------------------------------------------- |
-| id                | string       | Task id from tasks.md                                           |
-| finding_ids       | list[string] | One or more ComplianceFinding rule_ids                          |
+| id                | string       | Id de tarea de tasks.md                                         |
+| finding_ids       | list[string] | Uno o más rule_ids de ComplianceFinding                         |
 | kind              | enum         | `docs_report` \| `test` \| `standards` \| `layering` \| `other` |
-| in_ticket         | bool         | True only if allowed by clarifications                          |
-| verification      | string       | pytest targets and/or report update checklist                   |
-| commit_suggestion | string       | Conventional Commit message template for human                  |
+| in_ticket         | bool         | True solo si las clarificaciones lo permiten                    |
+| verification      | string       | Destinos pytest y/o checklist de actualización del informe      |
+| commit_suggestion | string       | Plantilla Conventional Commit para el humano                    |
 
-### Allowed in-ticket kinds (clarifications)
+### Tipos permitidos en el ticket (clarificaciones)
 
-- `docs_report` — fill/update compliance report
-- `test` — isolation tests for current features
-- `standards` — NumPy docstrings/types on tenants + storefront entrypoints
-- `layering` — only if audit finds unjustified fat view/ORM (unexpected today)
+- `docs_report` — rellenar/actualizar el informe
+- `test` — tests de aislamiento de features actuales
+- `standards` — docstrings NumPy/tipos en tenants + entrypoints de vitrina
+- `layering` — solo si la auditoría encuentra vista gorda/ORM injustificado (hoy inesperado)
 
-### Forbidden in-ticket kinds
+### Tipos prohibidos en el ticket
 
-- Storefront UI/CSS/template responsive fixes
-- Branding/banner schema or migrations
-- Future-domain test placeholders (catalog/payments/webhooks)
+- Arreglos responsive de UI/CSS/plantilla de vitrina
+- Schema o migraciones de branding/banners
+- Placeholders de tests de dominios futuros (catálogo/pagos/webhooks)
 
-## Relationships
+## Relaciones
 
 ```text
 ConstitutionRule 1──* ComplianceFinding
-ComplianceFinding *──* RemediationTask   (via finding_ids)
+ComplianceFinding *──* RemediationTask   (vía finding_ids)
 ```
 
-## Validation rules
+## Reglas de validación
 
-1. Every Core Principle I–V appears as at least one ConstitutionRule / finding.
-2. Every `in_scope` GAP/VIOLATION maps to ≥1 RemediationTask or is reclassified deferred with rationale.
-3. `VIOLATION` on storefront isolation cannot be deferred without platform-owner override (none granted in clarifications).
-4. Deferred Principle III branding and mobile UI must appear in residual risk (SC-006).
+1. Cada Principio central I–V aparece como al menos una ConstitutionRule / hallazgo.
+2. Cada GAP/VIOLATION `in_scope` mapea a ≥1 RemediationTask o se reclasifica como deferred con motivo.
+3. Una `VIOLATION` de aislamiento en vitrina no puede diferirse sin override del dueño de plataforma (ninguno concedido en clarificaciones).
+4. El branding y la UI móvil diferidos del Principio III deben aparecer en riesgo residual (CE-006).

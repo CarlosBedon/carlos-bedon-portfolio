@@ -1,12 +1,12 @@
-# Quickstart: Validate TK-00
+# Guía rápida: Validar TK-00
 
-## Prerequisites
+## Prerrequisitos
 
-- Repo at feature branch `tk-00-constitution-audit` (or equivalent) based on `develop`
-- Python 3.14 env / Docker Compose as used by this Cookiecutter project
-- Spec artifacts present under `specs/tk-00-constitution-audit/`
+- Repo en la rama de feature `tk-00-constitution-audit` (o equivalente) basada en `develop`
+- Entorno Python 3.14 / Docker Compose como usa este proyecto Cookiecutter
+- Artefactos de spec presentes bajo `specs/tk-00-constitution-audit/`
 
-## 1. Spec & plan sanity
+## 1. Sanidad de spec y plan
 
 ```bash
 test -f specs/tk-00-constitution-audit/spec.md
@@ -15,44 +15,44 @@ test -f specs/tk-00-constitution-audit/research.md
 test -f specs/tk-00-constitution-audit/contracts/compliance-report.md
 ```
 
-Expected: all commands exit 0.
+Esperado: todos los comandos salen con 0.
 
-## 2. Compliance report contract
+## 2. Contrato del informe de cumplimiento
 
-After the report is filled (`compliance-report.md` in this feature dir):
+Tras rellenar el informe (`compliance-report.md` en este directorio):
 
-- Confirm every minimum Rule ID from [contracts/compliance-report.md](./contracts/compliance-report.md) appears once.
-- Confirm `P-III-branding` and `P-III-responsive` are not marked for in-ticket UI/schema work.
-- Confirm residual-risk section lists deferred UI + branding.
+- Confirmar que cada Rule ID mínimo de [contracts/compliance-report.md](./contracts/compliance-report.md) aparece una vez.
+- Confirmar que `P-III-branding` y `P-III-responsive` no están marcados para trabajo de UI/schema en el ticket.
+- Confirmar que la sección de riesgo residual lista UI + branding diferidos.
 
-## 3. Baseline tests (before remediations)
+## 3. Tests de línea base (antes de remediaciones)
 
-From project root (adjust for your local runner):
+Desde la raíz del proyecto (ajustar al runner local):
 
 ```bash
-# Example local/docker pytest targeting tenants + home smoke
+# pytest local/docker apuntando a tenants + humo de home
 pytest commerce/tenants/tests commerce/apps/portfolio/tests.py -q
 ```
 
-Expected: suite green before first code remediation.
+Esperado: suite en verde antes de la primera remediación de código.
 
-## 4. After each in-ticket remediation
+## 4. Tras cada remediación en el ticket
 
-Re-run the same pytest selection (or the task’s listed node ids). Expected: still green.
+Volver a correr la misma selección de pytest (o los node ids listados por la tarea). Esperado: sigue en verde.
 
-If standards-only change: no behavior assertions required beyond existing tests still passing.
+Si el cambio es solo de estándares: no se exigen aserciones de comportamiento más allá de que los tests existentes sigan pasando.
 
-## 5. End-state checklist
+## 5. Checklist de estado final
 
-- [ ] Filled compliance report committed (human) under this feature directory
-- [ ] `tasks.md` maps every `in_scope` GAP/VIOLATION
-- [ ] Isolation tests for current-feature gaps added and passing
-- [ ] NumPy docstring/typing remediations limited to tenants + storefront entrypoints
-- [ ] No storefront responsive UI diff; no branding migrations
-- [ ] Residual risk section complete (SC-006)
+- [ ] Informe de cumplimiento rellenado y commiteado (humano) en este directorio
+- [ ] `tasks.md` mapea cada GAP/VIOLATION `in_scope`
+- [ ] Tests de aislamiento de huecos de features actuales añadidos y en verde
+- [ ] Remediaciones de docstring NumPy/tipado limitadas a tenants + entrypoints de vitrina
+- [ ] Sin diff de UI responsive de vitrina; sin migraciones de branding
+- [ ] Sección de riesgo residual completa (CE-006)
 
-## References
+## Referencias
 
-- [spec.md](./spec.md) — clarifications & FRs
-- [data-model.md](./data-model.md) — finding/task entities
-- [contracts/remediation-disposition.md](./contracts/remediation-disposition.md) — what may be fixed in TK-00
+- [spec.md](./spec.md) — clarificaciones y RFs
+- [data-model.md](./data-model.md) — entidades de hallazgo/tarea
+- [contracts/remediation-disposition.md](./contracts/remediation-disposition.md) — qué se puede arreglar en TK-00

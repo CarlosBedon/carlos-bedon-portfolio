@@ -1,74 +1,76 @@
-# Implementation Plan: Constitution Compliance Audit (TK-00)
+# Plan de implementación: Auditoría de cumplimiento de la constitución (TK-00)
 
-**Branch**: `tk-00-constitution-audit` | **Date**: 2026-11-29 | **Spec**: [spec.md](./spec.md)
+**Rama**: `tk-00-constitution-audit` | **Fecha**: 2026-11-29 | **Spec**: [spec.md](./spec.md)
 
-**Input**: Feature specification from `/specs/tk-00-constitution-audit/spec.md`
+**Entrada**: Especificación de feature en `/specs/tk-00-constitution-audit/spec.md`
 
-## Summary
+## Resumen
 
-Baseline the existing multi-tenant storefront against `.specify/memory/constitution.md`, publish a PASS/GAP/VIOLATION compliance report, and implement only the safe remediations locked in clarifications: isolation-test gaps for current features, and NumPy docstring/typing standards on `tenants` + storefront entrypoints. Explicitly defer storefront UI/responsive fixes and Principle III DB-backed branding/banners. No schema migrations and no deploy/hosting changes.
+Establecer una línea base de la vitrina multi-tenant existente contra `.specify/memory/constitution.md`, publicar un informe PASS/GAP/VIOLATION e implementar solo las remediaciones seguras cerradas en las clarificaciones: huecos de tests de aislamiento de features actuales, y estándares de docstring NumPy/tipado en `tenants` + entrypoints de vitrina. Diferir de forma explícita los arreglos de UI/responsive de vitrina y el branding/banners en DB del Principio III. Sin migraciones de schema ni cambios de deploy/hosting.
 
-## Technical Context
+## Contexto técnico
 
-**Language/Version**: Python 3.14
+**Lenguaje/versión**: Python 3.14
 
-**Primary Dependencies**: Django (Cookiecutter Django layout), django-environ, pytest / pytest-django, Bootstrap 5 storefront templates
+**Dependencias principales**: Django (layout Cookiecutter Django), django-environ, pytest / pytest-django, plantillas de vitrina Bootstrap 5
 
-**Storage**: PostgreSQL (Supabase) via Django ORM — no schema changes in TK-00
+**Almacenamiento**: PostgreSQL (Supabase) vía ORM de Django — sin cambios de schema en TK-00
 
-**Testing**: pytest + pytest-django (`commerce/tenants/tests/`, `commerce/apps/portfolio/tests.py`)
+**Pruebas**: pytest + pytest-django (`commerce/tenants/tests/`, `commerce/apps/portfolio/tests.py`)
 
-**Target Platform**: Linux web app (local Docker + Render QA); storefront HTML templates
+**Plataforma destino**: App web Linux (Docker local + QA en Render); plantillas HTML de vitrina
 
-**Project Type**: Multi-tenant web application (shared-DB SaaS storefront)
+**Tipo de proyecto**: Aplicación web multi-tenant (vitrina SaaS con DB compartida)
 
-**Performance Goals**: N/A for audit ticket (no new hot paths); remediations must not regress existing test suite runtime meaningfully
+**Objetivos de rendimiento**: N/A para un ticket de auditoría (sin hot paths nuevos); las remediaciones no deben degradar de forma relevante el tiempo de la suite existente
 
-**Constraints**: Human-gated one-task remediations; no git commit/push by agent; no storefront UI/CSS/template responsive fixes; no branding schema; do not break publishable-store home; exclude migrations and third-party boilerplate from standards VIOLATIONs
+**Restricciones**: Remediaciones con puerta humana, una tarea a la vez; el agente no hace git commit/push; sin arreglos responsive de UI/CSS/plantilla; sin schema de branding; no romper el home de tienda publicable; excluir migraciones y boilerplate de terceros de las VIOLATION de estándares
 
-**Scale/Scope**: Audit `commerce/tenants/**`, storefront templates/CSS tied to home, related settings/context processors, and current isolation tests; remediate docs/types/tests only within that surface
+**Escala/alcance**: Auditar `commerce/tenants/**`, plantillas/CSS de home, settings/context processors relacionados y tests de aislamiento actuales; remediar docs/tipos/tests solo en esa superficie
 
-## Constitution Check
+## Chequeo de constitución
 
-_GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
+_PUERTA: Debe pasar antes de la investigación de Fase 0. Revisar de nuevo tras el diseño de Fase 1._
 
-| Gate                                | Status                 | Notes                                                                                                                             |
-| ----------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| I. Multi-tenant isolation           | PASS (design)          | No new tenant-scoped models; remediations must not introduce `.all_objects` on storefront paths                                   |
-| II. Selectors/services/thin views   | PASS (design)          | YAGNI: home is `TemplateView`; no new fat views; selectors/services only if a remediation introduces non-trivial read/write logic |
-| III. Branding & visual decoupling   | PASS with deferred GAP | Document interim settings logo + hard-coded carousel; no schema work (clarification A)                                            |
-| III. Mobile/tablet responsiveness   | PASS with deferred GAP | Audit + document only; no UI fixes (clarification A)                                                                              |
-| IV. Isolation contract tests        | PASS (design)          | Plan adds missing tests for current features only; no future-domain placeholders                                                  |
-| V. YAGNI / incremental              | PASS                   | Audit-first; atomic remediations; product-sized work deferred                                                                     |
-| Spec-driven workflow                | PASS                   | specify + clarify complete before this plan                                                                                       |
-| Ticket-scoped changes               | PASS                   | Only TK-00 surfaces; no drive-by refactors                                                                                        |
-| Human-in-the-loop implement         | PASS                   | One task + tests, then stop for approval                                                                                          |
-| Zero autonomous git ops             | PASS                   | Agent suggests Conventional Commit messages only                                                                                  |
-| Code standards (NumPy docs / types) | PASS (scoped)          | Remediate tenants + storefront entrypoints only                                                                                   |
-| Branching `develop` → `main`        | PASS                   | Feature branch from develop; human merges                                                                                         |
+| Puerta                                    | Estado                | Notas                                                                                                                          |
+| ----------------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| I. Aislamiento multi-tenant               | PASS (diseño)         | Sin modelos nuevos acotados a tenant; las remediaciones no deben introducir `.all_objects` en rutas de vitrina                 |
+| II. Selectors/services/vistas delgadas    | PASS (diseño)         | YAGNI: el home es `TemplateView`; sin vistas gordas nuevas; selectors/services solo si una remediación añade lógica no trivial |
+| III. Branding y desacoplo visual          | PASS con GAP diferido | Documentar logo interino por settings + carousel fijo; sin trabajo de schema (clarificación A)                                 |
+| III. Responsive móvil/tablet              | PASS con GAP diferido | Solo auditar + documentar; sin arreglos de UI (clarificación A)                                                                |
+| IV. Tests de contrato de aislamiento      | PASS (diseño)         | El plan añade tests faltantes solo de features actuales; sin placeholders de dominios futuros                                  |
+| V. YAGNI / incremental                    | PASS                  | Primero auditoría; remediaciones atómicas; trabajo de tamaño producto diferido                                                 |
+| Flujo dirigido por spec                   | PASS                  | specify + clarify completos antes de este plan                                                                                 |
+| Cambios acotados al ticket                | PASS                  | Solo superficies TK-00; sin refactors de paso                                                                                  |
+| Implementación con humano en el bucle     | PASS                  | Una tarea + tests, luego parar para aprobación                                                                                 |
+| Cero operaciones git autónomas            | PASS                  | El agente solo sugiere mensajes Conventional Commit                                                                            |
+| Estándares de código (docs NumPy / tipos) | PASS (acotado)        | Remediar solo tenants + entrypoints de vitrina                                                                                 |
+| Ramas `develop` → `main`                  | PASS                  | Rama de feature desde develop; el humano fusiona                                                                               |
 
-**Post-design re-check**: Unchanged — design artifacts are documentation/contracts only; no unjustified constitution violations introduced.
+**Revisión post-diseño**: Sin cambios — los artefactos de diseño son solo documentación/contratos; no se introdujeron violaciones injustificadas de la constitución.
 
-## Project Structure
+## Estructura del proyecto
 
-### Documentation (this feature)
+### Documentación (esta feature)
 
 ```text
 specs/tk-00-constitution-audit/
-├── plan.md                 # This file
-├── research.md             # Phase 0
-├── data-model.md           # Phase 1 (finding/task entities)
-├── quickstart.md           # Phase 1 validation guide
-├── contracts/              # Phase 1 report & disposition contracts
+├── plan.md
+├── research.md
+├── data-model.md
+├── quickstart.md
+├── contracts/
 │   ├── compliance-report.md
 │   └── remediation-disposition.md
 ├── checklists/
 │   └── requirements.md
 ├── spec.md
-└── tasks.md                # Created by /speckit.tasks (not this command)
+├── tasks.md
+├── audit-notes.md
+└── compliance-report.md
 ```
 
-### Source Code (repository root)
+### Código fuente (raíz del repositorio)
 
 ```text
 commerce/
@@ -77,30 +79,30 @@ commerce/
 │   ├── managers.py            # TenantManager / TenantQuerySet
 │   ├── middleware.py          # TenantResolutionMiddleware
 │   ├── context_processors.py  # current_store, storefront
-│   ├── utils.py               # domain + ContextVar helpers
-│   ├── access.py              # membership / merchant permission helpers
-│   ├── admin.py               # platform admin
-│   └── tests/                 # isolation + access + middleware tests
+│   ├── utils.py               # helpers de dominio + ContextVar
+│   ├── access.py              # membresía / permisos de comercio
+│   ├── admin.py               # admin de plataforma
+│   └── tests/                 # tests de aislamiento + acceso + middleware
 ├── templates/
 │   ├── pages/home.html
-│   └── partials/              # utility bar, hero, nav, carousel
+│   └── partials/              # barra de utilidad, hero, nav, carousel
 ├── static/css/storefront.css
-└── apps/portfolio/            # stub; standards deferred
+└── apps/portfolio/            # stub; estándares diferidos
 
 config/
 ├── urls.py                    # home TemplateView
 └── settings/base.py           # STOREFRONT_BRAND_LOGO_URL
 ```
 
-**Structure Decision**: Keep Cookiecutter Django layout. TK-00 adds no new apps. Artifacts live under `specs/tk-00-constitution-audit/`. Code remediations touch only `commerce/tenants/**` (and thin storefront entrypoints such as context processors / home wiring already owned there or in `config/urls.py` docstrings if treated as entrypoint), plus tests under `commerce/tenants/tests/`.
+**Decisión de estructura**: Conservar el layout Cookiecutter Django. TK-00 no añade apps nuevas. Los artefactos viven bajo `specs/tk-00-constitution-audit/`. Las remediaciones de código tocan solo `commerce/tenants/**` (y entrypoints delgados de vitrina como context processors / cableado de home), más tests bajo `commerce/tenants/tests/`.
 
-## Complexity Tracking
+## Seguimiento de complejidad
 
-> No constitution violations requiring justification. Deferred GAPs are intentional product follow-ups, not plan exceptions.
+> No hay violaciones de constitución que justifiquen. Los GAP diferidos son seguimientos de producto intencionales, no excepciones del plan.
 
-| Deferred item                       | Why deferred                           | Follow-up               |
-| ----------------------------------- | -------------------------------------- | ----------------------- |
-| Storefront mobile nav / overflow UI | Clarification: document only           | Later UI ticket         |
-| DB-backed branding & carousel       | Clarification: interim GAP             | Branding ticket         |
-| Catalog / payments isolation tests  | Domains not built                      | With those features     |
-| Portfolio docstring/typing          | Outside tenants+storefront entrypoints | Optional cleanup ticket |
+| Ítem diferido                               | Por qué se difiere                      | Seguimiento                 |
+| ------------------------------------------- | --------------------------------------- | --------------------------- |
+| Nav móvil / UI de desbordamiento de vitrina | Clarificación: solo documentar          | Ticket de UI posterior      |
+| Branding y carousel en DB                   | Clarificación: GAP interino             | Ticket de branding          |
+| Tests de aislamiento de catálogo / pagos    | Dominios no construidos                 | Con esas features           |
+| Docstring/tipado de portfolio               | Fuera de tenants+entrypoints de vitrina | Ticket opcional de limpieza |

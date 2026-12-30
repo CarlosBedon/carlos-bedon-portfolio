@@ -1,31 +1,31 @@
-# Contract: Remediation Disposition Rules
+# Contrato: Reglas de disposición de remediación
 
-Defines how findings become (or do not become) in-ticket work under TK-00.
+Define cómo los hallazgos se convierten (o no) en trabajo dentro de TK-00.
 
-## Disposition matrix
+## Matriz de disposición
 
-| Finding class                                        | Default disposition | In-ticket code allowed?                       |
-| ---------------------------------------------------- | ------------------- | --------------------------------------------- |
-| Isolation VIOLATION on storefront/merchant path      | `in_scope`          | Yes — must fix                                |
-| Missing isolation test for shipped behavior          | `in_scope`          | Yes — add tests                               |
-| NumPy/typing GAP on tenants + storefront entrypoints | `in_scope`          | Yes — standards only                          |
-| Fat view / misplaced ORM (if found)                  | `in_scope`          | Yes — extract selector/service if warranted   |
-| `P-III-responsive` GAP                               | `deferred`          | **No** UI/CSS/template changes                |
-| `P-III-branding` GAP                                 | `deferred`          | **No** schema/migrations                      |
-| Future domain (catalog/payments/webhooks)            | `deferred` or `n/a` | **No** failing placeholders                   |
-| Portfolio / non-entrypoint standards                 | `deferred`          | No                                            |
-| Platform-admin `.all_objects` / unrestricted paths   | `n/a` or PASS note  | No change required if clearly platform-scoped |
+| Clase de hallazgo                                         | Disposición por defecto | ¿Código en el ticket permitido?                    |
+| --------------------------------------------------------- | ----------------------- | -------------------------------------------------- |
+| VIOLATION de aislamiento en ruta de vitrina/comercio      | `in_scope`              | Sí — hay que arreglar                              |
+| Test de aislamiento faltante de comportamiento publicado  | `in_scope`              | Sí — añadir tests                                  |
+| GAP de NumPy/tipado en tenants + entrypoints de vitrina   | `in_scope`              | Sí — solo estándares                               |
+| Vista gorda / ORM mal ubicado (si se encuentra)           | `in_scope`              | Sí — extraer selector/service si se justifica      |
+| GAP `P-III-responsive`                                    | `deferred`              | **No** cambios de UI/CSS/plantilla                 |
+| GAP `P-III-branding`                                      | `deferred`              | **No** schema/migraciones                          |
+| Dominio futuro (catálogo/pagos/webhooks)                  | `deferred` o `n/a`      | **No** placeholders que fallen                     |
+| Estándares de portfolio / fuera de entrypoints            | `deferred`              | No                                                 |
+| `.all_objects` / rutas sin filtro del admin de plataforma | `n/a` o nota PASS       | Sin cambio si está claramente acotado a plataforma |
 
-## Task atomicity rules
+## Reglas de atomicidad de tareas
 
-1. One logical remediation per task (report fill, one test module gap, one module’s docstrings, etc.).
-2. Each task lists verification: pytest node ids and/or report row updates.
-3. Implement stops after each task for human approval (constitution gate).
-4. Suggested commit message: Conventional Commits (`docs(specs):`, `test(tenants):`, `docs(tenants):`, `refactor(tenants):`).
+1. Una remediación lógica por tarea (relleno de informe, un hueco de módulo de tests, docstrings de un módulo, etc.).
+2. Cada tarea lista verificación: node ids de pytest y/o actualización de filas del informe.
+3. Implement para tras cada tarea para aprobación humana (puerta de la constitución).
+4. Mensaje de commit sugerido: Conventional Commits (`docs(specs):`, `test(tenants):`, `docs(tenants):`, `refactor(tenants):`).
 
-## Regression contract
+## Contrato de regresión
 
-After any in-ticket remediation:
+Tras cualquier remediación en el ticket:
 
-- Existing tenants isolation/home smoke tests that already pass MUST still pass.
-- No change to production hosting, DNS, secrets, or `STOREFRONT_BRAND_LOGO_URL` semantics required for remediations (URL may remain; branding migration deferred).
+- Los tests de aislamiento/humo de home de tenants que ya pasan DEBEN seguir pasando.
+- Ninguna remediación exige cambiar hosting de producción, DNS, secretos o la semántica de `STOREFRONT_BRAND_LOGO_URL` (la URL puede permanecer; la migración de branding está diferida).

@@ -1,49 +1,49 @@
-# Contract: Compliance Report
+# Contrato: Informe de cumplimiento
 
-**Path**: `specs/tk-00-constitution-audit/compliance-report.md` (filled during implement)
-**Consumers**: Platform owner review; `/speckit.tasks` / implement remediations
-**Format**: Markdown tables + residual-risk section
+**Ruta**: `specs/tk-00-constitution-audit/compliance-report.md` (se rellena en implement)
+**Consumidores**: Revisión del dueño de plataforma; remediaciones de `/speckit.tasks` / implement
+**Formato**: Tablas Markdown + sección de riesgo residual
 
-## Required sections
+## Secciones obligatorias
 
-1. **Metadata** — ticket id `TK-00`, constitution version, audit date, auditor (agent/human), git branch/commit when audited
-2. **Summary counts** — totals for PASS / GAP / VIOLATION
-3. **Findings table** — one row per ConstitutionRule (see data-model)
-4. **Residual risk** — deferred items with suggested follow-up ticket slug
-5. **Remediation index** — maps `in_scope` findings → task ids (filled after `tasks.md` exists; updated as tasks complete)
+1. **Metadatos** — id de ticket `TK-00`, versión de constitución, fecha de auditoría, auditor (agente/humano), rama/commit git al auditar
+2. **Conteos resumen** — totales de PASS / GAP / VIOLATION
+3. **Tabla de hallazgos** — una fila por ConstitutionRule (ver data-model)
+4. **Riesgo residual** — ítems diferidos con slug de ticket de seguimiento sugerido
+5. **Índice de remediación** — mapea hallazgos `in_scope` → ids de tarea (se rellena cuando existe `tasks.md`; se actualiza al completar tareas)
 
-## Findings table schema
+## Schema de la tabla de hallazgos
 
-| Column                 | Required             | Values                                        |
-| ---------------------- | -------------------- | --------------------------------------------- |
-| Rule ID                | yes                  | e.g. `P-I`, `P-III-branding`, `QG-docstrings` |
-| Constitution reference | yes                  | Principle / Quality Gate title                |
-| Status                 | yes                  | `PASS` \| `GAP` \| `VIOLATION`                |
-| Surfaces               | yes                  | repo-relative paths                           |
-| Evidence               | yes                  | ≤3 sentences factual                          |
-| Disposition            | yes                  | `in_scope` \| `deferred` \| `n/a`             |
-| Deferral / notes       | when deferred or n/a | rationale                                     |
+| Columna                    | Obligatorio           | Valores                                         |
+| -------------------------- | --------------------- | ----------------------------------------------- |
+| Rule ID                    | sí                    | p. ej. `P-I`, `P-III-branding`, `QG-docstrings` |
+| Referencia de constitución | sí                    | Título de principio / quality gate              |
+| Estado                     | sí                    | `PASS` \| `GAP` \| `VIOLATION`                  |
+| Superficies                | sí                    | rutas relativas al repo                         |
+| Evidencia                  | sí                    | ≤3 frases factuales                             |
+| Disposición                | sí                    | `in_scope` \| `deferred` \| `n/a`               |
+| Aplazamiento / notas       | cuando deferred o n/a | motivo                                          |
 
-## Minimum rule IDs (must all appear)
+## Rule IDs mínimos (deben aparecer todos)
 
-| Rule ID                | Maps to                                                      |
-| ---------------------- | ------------------------------------------------------------ |
-| `P-I-tenant-aware`     | Principle I — TenantAwareModel for store-owned business data |
-| `P-I-query-managers`   | Principle I — TenantManager vs `.all_objects` surfaces       |
-| `P-II-layering`        | Principle II — selectors/services/thin views                 |
-| `P-III-branding`       | Principle III — per-store branding/banners                   |
-| `P-III-responsive`     | Principle III — mobile/tablet responsiveness                 |
-| `P-IV-isolation-tests` | Principle IV — cross-tenant isolation tests                  |
-| `P-V-yagni`            | Principle V — incremental delivery                           |
-| `QG-docstrings`        | Quality gate — NumPy docstrings + types on public APIs       |
-| `QG-pep8`              | Quality gate — PEP 8 on audited surfaces                     |
-| `STACK-orm-auth`       | Stack — Django ORM + Django auth (not Supabase Auth bypass)  |
+| Rule ID                | Mapea a                                                           |
+| ---------------------- | ----------------------------------------------------------------- |
+| `P-I-tenant-aware`     | Principio I — TenantAwareModel para datos de negocio de la tienda |
+| `P-I-query-managers`   | Principio I — TenantManager vs superficies `.all_objects`         |
+| `P-II-layering`        | Principio II — selectors/services/vistas delgadas                 |
+| `P-III-branding`       | Principio III — branding/banners por tienda                       |
+| `P-III-responsive`     | Principio III — responsive móvil/tablet                           |
+| `P-IV-isolation-tests` | Principio IV — tests de aislamiento entre tenants                 |
+| `P-V-yagni`            | Principio V — entrega incremental                                 |
+| `QG-docstrings`        | Quality gate — docstrings NumPy + tipos en APIs públicas          |
+| `QG-pep8`              | Quality gate — PEP 8 en superficies auditadas                     |
+| `STACK-orm-auth`       | Stack — ORM Django + auth Django (sin bypass de Supabase Auth)    |
 
-Additional rows allowed for finer splits (middleware, admin soft-delete, etc.).
+Se permiten filas extra para cortes más finos (middleware, soft-delete de admin, etc.).
 
-## Acceptance checks
+## Chequeos de aceptación
 
-- [ ] 100% of minimum rule IDs present with exactly one status
-- [ ] No `VIOLATION` without surfaces + evidence
-- [ ] `P-III-branding` and `P-III-responsive` dispositions are `deferred` per clarifications (unless audit proves PASS)
-- [ ] Readable primary pass in under 15 minutes (SC-003)
+- [ ] 100% de Rule IDs mínimos presentes con exactamente un estado
+- [ ] Ninguna `VIOLATION` sin superficies + evidencia
+- [ ] Las disposiciones de `P-III-branding` y `P-III-responsive` son `deferred` según clarificaciones (salvo que la auditoría demuestre PASS)
+- [ ] Lectura principal posible en menos de 15 minutos (CE-003)

@@ -1,39 +1,39 @@
-# Specification Quality Checklist: Constitution Compliance Audit (TK-00)
+# Checklist de calidad de especificación: Auditoría de cumplimiento de la constitución (TK-00)
 
-**Purpose**: Validate specification completeness and quality before proceeding to planning
-**Created**: 2026-11-29
+**Propósito**: Validar completitud y calidad de la especificación antes de pasar a planificación
+**Creado**: 2026-11-29
 **Feature**: [spec.md](../spec.md)
 
-## Content Quality
+## Calidad de contenido
 
-- [x] No implementation details (languages, frameworks, APIs)
-- [x] Focused on user value and business needs
-- [x] Written for non-technical stakeholders
-- [x] All mandatory sections completed
+- [x] Sin detalles de implementación (lenguajes, frameworks, APIs)
+- [x] Enfocado en valor de usuario y necesidades de negocio
+- [x] Escrito para stakeholders no técnicos
+- [x] Todas las secciones obligatorias completadas
 
-## Requirement Completeness
+## Completitud de requisitos
 
-- [x] No [NEEDS CLARIFICATION] markers remain
-- [x] Requirements are testable and unambiguous
-- [x] Success criteria are measurable
-- [x] Success criteria are technology-agnostic (no implementation details)
-- [x] All acceptance scenarios are defined
-- [x] Edge cases are identified
-- [x] Scope is clearly bounded
-- [x] Dependencies and assumptions identified
+- [x] No quedan marcadores [NEEDS CLARIFICATION]
+- [x] Los requisitos son comprobables y no ambiguos
+- [x] Los criterios de éxito son medibles
+- [x] Los criterios de éxito son agnósticos de tecnología (sin detalles de implementación)
+- [x] Todos los escenarios de aceptación están definidos
+- [x] Los casos límite están identificados
+- [x] El alcance está claramente acotado
+- [x] Dependencias y supuestos identificados
 
-## Feature Readiness
+## Preparación de la feature
 
-- [x] All functional requirements have clear acceptance criteria
-- [x] User scenarios cover primary flows
-- [x] Feature meets measurable outcomes defined in Success Criteria
-- [x] No implementation details leak into specification
+- [x] Todos los requisitos funcionales tienen criterios de aceptación claros
+- [x] Los escenarios de usuario cubren los flujos principales
+- [x] La feature cumple los resultados medibles de los Criterios de éxito
+- [x] No se filtran detalles de implementación a la especificación
 
-## Validation Notes
+## Notas de validación
 
-- This ticket is **governance / compliance**, not a new shopper-facing product feature. Stakeholder voice is the platform owner and reviewing engineer; constitution rule names appear because they are the audit units, not new stack choices.
-- Mentions of storefront chrome, isolation tests, and report/task artifacts describe **deliverable outcomes** required by the ticket input, not a prescribed remediation design.
-- Success criteria measure report completeness, task atomicity, review time, and regression-free remediations—without mandating specific libraries or APIs.
-- Compliance report content and `tasks.md` remediations are produced in later Speckit phases (`/speckit.plan`, `/speckit.tasks`, `/speckit.implement`); this spec defines what “done” means for those artifacts.
-- All checklist items: **PASS** after `/speckit.clarify` (5/5 clarifications integrated). Ready for `/speckit.plan`.
-- Clarifications locked: audit+safe remediations; no storefront UI fixes; standards fixes limited to tenants+storefront entrypoints; isolation tests for current features only; Principle III branding deferred as interim GAP.
+- Este ticket es de **gobernanza / cumplimiento**, no una feature nueva de cara al comprador. La voz del stakeholder es el dueño de la plataforma y el ingeniero revisor; los nombres de reglas de la constitución aparecen porque son las unidades de auditoría, no elecciones nuevas de stack.
+- Las menciones a chrome de vitrina, tests de aislamiento y artefactos de informe/tareas describen **resultados entregables** pedidos por el ticket, no un diseño de remediación prescrito.
+- Los criterios de éxito miden completitud del informe, atomicidad de tareas, tiempo de revisión y remediaciones sin regresión, sin imponer librerías o APIs concretas.
+- El contenido del informe y las remediaciones de `tasks.md` se producen en fases Speckit posteriores (`/speckit.plan`, `/speckit.tasks`, `/speckit.implement`); esta spec define qué significa “hecho” para esos artefactos.
+- Todos los ítems del checklist: **PASS** tras `/speckit.clarify` (5/5 clarificaciones integradas). Listo para `/speckit.plan`.
+- Clarificaciones cerradas: auditoría + remediaciones seguras; sin arreglos de UI de vitrina; estándares limitados a tenants + entrypoints de vitrina; tests de aislamiento solo de features actuales; branding del Principio III diferido como GAP interino.
