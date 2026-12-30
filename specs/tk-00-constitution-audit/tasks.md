@@ -103,7 +103,7 @@
 
 ### Implementation for User Story 3
 
-- [ ] T020 [US3] Implement only the production fixes required to make T017–T019 pass (if any); prefer test-only remediations when behavior already correct; **forbid** storefront responsive UI edits and branding schema
+- [x] T020 [US3] Implement only the production fixes required to make T017–T019 pass (if any); prefer test-only remediations when behavior already correct; **forbid** storefront responsive UI edits and branding schema
 - [ ] T021 [US3] Update `specs/tk-00-constitution-audit/compliance-report.md` row `P-IV-isolation-tests` (`ComplianceFinding.status`, `ComplianceFinding.evidence`, `ComplianceFinding.disposition`) and confirm Residual risk still documents deferred `P-III-responsive` + `P-III-branding` with follow-up ticket slugs
 
 **Checkpoint**: Isolation trust improved; deferred UI/branding risks explicit

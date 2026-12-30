@@ -55,12 +55,14 @@
 
 ## Session log
 
-| Task | Result                                                                                                                                                                         |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| T001 | PASS — all listed Speckit artifacts present under `specs/tk-00-constitution-audit/`                                                                                            |
-| T002 | PASS — `docker compose -f docker-compose.local.yml run --rm django pytest commerce/tenants/tests commerce/apps/portfolio/tests.py -q` → **88 passed** (6 staticfiles warnings) |
-| T003 | PASS — this evidence worksheet created                                                                                                                                         |
-| T004 | PASS — isolation test inventory + current-feature gaps listed below                                                                                                            |
+| Task      | Result                                                                                                                                                                                                                           |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| T001      | PASS — all listed Speckit artifacts present under `specs/tk-00-constitution-audit/`                                                                                                                                              |
+| T002      | PASS — `docker compose -f docker-compose.local.yml run --rm django pytest commerce/tenants/tests commerce/apps/portfolio/tests.py -q` → **88 passed** (6 staticfiles warnings)                                                   |
+| T003      | PASS — this evidence worksheet created                                                                                                                                                                                           |
+| T004      | PASS — isolation test inventory + current-feature gaps listed below                                                                                                                                                              |
+| T017–T019 | PASS — `commerce/tenants/tests/test_storefront_isolation.py` added; suite **92 passed**                                                                                                                                          |
+| T020      | PASS — no production fix required; isolation tests green (`4 passed` on `test_storefront_isolation.py`). Soft-delete home 404, unscoped-manager contract, and host-vs-membership isolation already hold. No UI/branding changes. |
 
 ## Isolation test inventory (T004)
 
