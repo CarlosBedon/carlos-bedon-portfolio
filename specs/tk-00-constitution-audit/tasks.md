@@ -97,9 +97,9 @@
 
 > Write tests first; confirm they fail for missing coverage; then implement only what is needed for current features.
 
-- [ ] T017 [P] [US3] Add isolation regression in `commerce/tenants/tests/test_tenants.py` (or new `commerce/tenants/tests/test_storefront_isolation.py`) asserting soft-deleted / non-publishable stores cannot serve home (extend beyond inactive-only if gap in `audit-notes.md`)
-- [ ] T018 [P] [US3] Add test proving storefront/home request path does not rely on `.all_objects` for tenant reads (probe or static/contract assertion documented in test module docstring) in `commerce/tenants/tests/test_storefront_isolation.py` or `test_managers.py`
-- [ ] T019 [US3] Add any remaining current-feature isolation gap called out in `audit-notes.md` for membership vs public home leakage (only if evidence shows a real gap); place tests in `commerce/tenants/tests/`; do **not** add catalog/payment/webhook skeletons
+- [x] T017 [P] [US3] Add isolation regression in `commerce/tenants/tests/test_tenants.py` (or new `commerce/tenants/tests/test_storefront_isolation.py`) asserting soft-deleted / non-publishable stores cannot serve home (extend beyond inactive-only if gap in `audit-notes.md`)
+- [x] T018 [P] [US3] Add test proving storefront/home request path does not rely on `.all_objects` for tenant reads (probe or static/contract assertion documented in test module docstring) in `commerce/tenants/tests/test_storefront_isolation.py` or `test_managers.py`
+- [x] T019 [US3] Add any remaining current-feature isolation gap called out in `audit-notes.md` for membership vs public home leakage (only if evidence shows a real gap); place tests in `commerce/tenants/tests/`; do **not** add catalog/payment/webhook skeletons
 
 ### Implementation for User Story 3
 
