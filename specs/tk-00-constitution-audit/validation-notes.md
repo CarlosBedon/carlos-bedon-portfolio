@@ -1,11 +1,12 @@
-# Notas de validación TK-00 (T023)
+# Notas de validación TK-00 (T023 / T024)
 
 **Fecha**: 2026-12-29
 **Rama**: `feat_speckit_spec`
-**HEAD al validar**: `8bef9ef` (`docs(specs): translate TK-00 artifacts to Spanish and reconcile remediation index`)
+**HEAD al validar T023**: `8bef9ef`
+**HEAD al validar T024**: `11203f3` (`docs(specs): record TK-00 quickstart validation results`)
 **Guía**: [quickstart.md](./quickstart.md)
 
-Resultado global de T023: **PASS**. T024 (confirmación formal de superficies prohibidas) queda pendiente.
+Resultado global de T023: **PASS**. Resultado global de T024: **PASS** — cero diffs en superficies prohibidas.
 
 ## 1. Sanidad de spec y plan
 
@@ -56,9 +57,23 @@ Resultado: **PASS** — **92 passed**, 9 warnings de `staticfiles` (directorio a
 | `tasks.md` mapea cada GAP/VIOLATION `in_scope`                          | **PASS** — no queda GAP/VIOLATION `in_scope`; los que lo estuvieron (`QG-docstrings`, `P-IV-isolation-tests`) mapean a T009–T021, todas `[x]` |
 | Tests de aislamiento de huecos de features actuales añadidos y en verde | **PASS** — `test_storefront_isolation.py`; suite 92 passed                                                                                    |
 | Remediaciones NumPy/tipado limitadas a tenants + entrypoints de vitrina | **PASS** — commits de código del ticket: `9ec3b75`, `28ca4ef` (docs en `commerce/tenants/**`) y `0dc889e` (tests). Sin barrido de portfolio   |
-| Sin diff de UI responsive de vitrina; sin migraciones de branding       | **observado en T023**, confirmación formal = **T024**                                                                                         |
+| Sin diff de UI responsive de vitrina; sin migraciones de branding       | **PASS** — confirmado en T024 (abajo)                                                                                                         |
 | Sección de riesgo residual completa (CE-006)                            | **PASS** — branding + nav móvil/tablet + cortes residuales de docstrings de portfolio y tests futuros de catálogo/pagos                       |
 
-## Observación provisional para T024
+## T024 — Superficies prohibidas (cero diffs)
 
-Al correr T023, `git diff HEAD` no mostró cambios en `commerce/templates/partials/store_hero_nav.html`, `commerce/static/css/storefront.css` ni `**/migrations/**`. El GAP de nav móvil sigue visible: `d-none d-md-flex` en `store_hero_nav.html`. El logo interino sigue en `STOREFRONT_BRAND_LOGO_URL`. T024 debe anotar la confirmación formal aquí.
+Comparación: `feat_speckit_spec` (`11203f3`) contra `develop` (merge-base `dad1dc9`). Árbol de trabajo limpio. Suite re-corrida: **92 passed**.
+
+| Superficie prohibida   | Chequeo                                                                     | Resultado                                                                     |
+| ---------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Nav móvil / plantillas | `git diff --name-only dad1dc9...HEAD -- commerce/templates`                 | **PASS** — vacío                                                              |
+| CSS de vitrina         | `git diff --name-only dad1dc9...HEAD -- commerce/static/css/storefront.css` | **PASS** — vacío                                                              |
+| `store_hero_nav.html`  | mismo diff + lectura                                                        | **PASS** — sin edición; el menú sigue en `d-none d-md-flex` (línea 23)        |
+| Migraciones            | `git log dad1dc9..HEAD -- '**/migrations/**'` y `git diff --name-only`      | **PASS** — vacío; tenants solo tiene `0001_initial.py`                        |
+| Schema de branding     | `Store` en `commerce/tenants/models.py`                                     | **PASS** — sin `logo` / `banner` / `FileField` / `ImageField`                 |
+| Logo interino          | `config/settings/base.py` + `context_processors.py`                         | **PASS** — sigue `STOREFRONT_BRAND_LOGO_URL`; settings no cambió vs `develop` |
+| Carousel fijo          | `hero_carousel.html`                                                        | **PASS** — URLs de Unsplash intactas (archivo no tocado en el ticket)         |
+
+Archivos de código del ticket vs `develop`: solo `commerce/tenants/{access,context_processors,managers,middleware,models,utils}.py` y `commerce/tenants/tests/test_storefront_isolation.py`. El diff de `models.py` es de docstrings/tipos (T014), sin cambio de schema.
+
+Los GAP diferidos de Principio III **siguen abiertos a propósito**: branding interino por settings y nav de categorías oculto bajo `md`. TK-00 no los remedia.

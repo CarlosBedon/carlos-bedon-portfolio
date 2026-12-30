@@ -2,18 +2,18 @@
 
 ## Metadatos
 
-| Campo                            | Valor                                                                    |
-| -------------------------------- | ------------------------------------------------------------------------ |
-| Ticket                           | TK-00                                                                    |
-| Feature                          | Auditoría de cumplimiento de la constitución                             |
-| Versión de constitución          | 1.0.0 (ratificada 2026-11-29)                                            |
-| Fecha de auditoría               | 2026-11-29                                                               |
-| Auditor                          | Agente Cursor (revisado por humano)                                      |
-| Rama git                         | `feat_speckit_spec`                                                      |
-| Commit git (al armar el informe) | `8f21d1a`                                                                |
-| Fuente de evidencia              | [audit-notes.md](./audit-notes.md), [research.md](./research.md)         |
-| Validación T023                  | [validation-notes.md](./validation-notes.md) — 2026-12-29, **92 passed** |
-| Contrato                         | [contracts/compliance-report.md](./contracts/compliance-report.md)       |
+| Campo                            | Valor                                                                                                                  |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Ticket                           | TK-00                                                                                                                  |
+| Feature                          | Auditoría de cumplimiento de la constitución                                                                           |
+| Versión de constitución          | 1.0.0 (ratificada 2026-11-29)                                                                                          |
+| Fecha de auditoría               | 2026-11-29                                                                                                             |
+| Auditor                          | Agente Cursor (revisado por humano)                                                                                    |
+| Rama git                         | `feat_speckit_spec`                                                                                                    |
+| Commit git (al armar el informe) | `8f21d1a`                                                                                                              |
+| Fuente de evidencia              | [audit-notes.md](./audit-notes.md), [research.md](./research.md)                                                       |
+| Validación T023 / T024           | [validation-notes.md](./validation-notes.md) — 2026-12-29, **92 passed**; cero diffs en UI/CSS/migraciones de branding |
+| Contrato                         | [contracts/compliance-report.md](./contracts/compliance-report.md)                                                     |
 
 ## Conteos resumen
 
@@ -118,4 +118,4 @@ Reglas de validación de `data-model.md` (2–4):
 3. No hubo VIOLATION de aislamiento en vitrina que requiriera override.
 4. Los GAP diferidos `P-III-branding` y `P-III-responsive` siguen en riesgo residual con tickets de seguimiento.
 
-Pendiente de pulido (no cambia hallazgos): T024 (cero diffs en superficies prohibidas). T023 (quickstart) quedó en [validation-notes.md](./validation-notes.md): **PASS**, suite **92 passed**.
+Pulido cerrado: T023 (quickstart) y T024 (cero diffs en superficies prohibidas) en [validation-notes.md](./validation-notes.md). Conteos sin cambio: **8 PASS / 2 GAP / 0 VIOLATION**.

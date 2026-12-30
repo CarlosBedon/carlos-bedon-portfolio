@@ -48,10 +48,10 @@ Si el cambio es solo de estándares: no se exigen aserciones de comportamiento m
 - [x] `tasks.md` mapea cada GAP/VIOLATION `in_scope`
 - [x] Tests de aislamiento de huecos de features actuales añadidos y en verde
 - [x] Remediaciones de docstring NumPy/tipado limitadas a tenants + entrypoints de vitrina
-- [ ] Sin diff de UI responsive de vitrina; sin migraciones de branding
+- [x] Sin diff de UI responsive de vitrina; sin migraciones de branding
 - [x] Sección de riesgo residual completa (CE-006)
 
-Detalle de T023: [validation-notes.md](./validation-notes.md). El ítem de UI/branding queda para T024.
+Detalle de T023/T024: [validation-notes.md](./validation-notes.md).
 
 ## Referencias
 
